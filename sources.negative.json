@@ -1,0 +1,24 @@
+[
+  {
+    "id": "neg-stripe-404",
+    "vendor_id": "local-vendor-stripe",
+    "vendor_slug": "stripe",
+    "kind": "subprocessors",
+    "url": "https://stripe.com/legal/does-not-exist",
+    "fetch_method": "http",
+    "css_selector": null,
+    "is_gated": false,
+    "is_active": true
+  },
+  {
+    "id": "neg-example-no-subprocessors",
+    "vendor_id": "local-vendor-example",
+    "vendor_slug": "example",
+    "kind": "subprocessors",
+    "url": "https://example.com/",
+    "fetch_method": "http",
+    "css_selector": null,
+    "is_gated": false,
+    "is_active": true
+  }
+]

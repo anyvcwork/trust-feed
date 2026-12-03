@@ -1,0 +1,22 @@
+# Secrets and local environment
+.env
+.env.*
+
+# Local scraper state
+.local_state*.json
+state.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

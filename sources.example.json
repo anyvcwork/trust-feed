@@ -1,0 +1,35 @@
+[
+  {
+    "id": "local-stripe-subprocessors",
+    "vendor_id": "local-vendor-stripe",
+    "vendor_slug": "stripe",
+    "kind": "subprocessors",
+    "url": "https://stripe.com/legal/service-providers",
+    "fetch_method": "http",
+    "css_selector": null,
+    "is_gated": false,
+    "is_active": true
+  },
+  {
+    "id": "local-cloudflare-subprocessors",
+    "vendor_id": "local-vendor-cloudflare",
+    "vendor_slug": "cloudflare",
+    "kind": "subprocessors",
+    "url": "https://www.cloudflare.com/gdpr/subprocessors/cloudflare-services",
+    "fetch_method": "http",
+    "css_selector": null,
+    "is_gated": false,
+    "is_active": true
+  },
+  {
+    "id": "local-slack-subprocessors",
+    "vendor_id": "local-vendor-slack",
+    "vendor_slug": "slack",
+    "kind": "subprocessors",
+    "url": "https://slack.com/slack-subprocessors",
+    "fetch_method": "http",
+    "css_selector": null,
+    "is_gated": false,
+    "is_active": true
+  }
+]
