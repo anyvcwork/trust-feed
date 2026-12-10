@@ -64,14 +64,11 @@ The `site/` folder is a plain HTML/CSS/JS frontend with zero build step and zero
 
 Open `http://localhost:8000` in your browser.
 
-### Cloudflare Pages setup (free tier)
+### Cloudflare deployment (free tier)
 
-1. In the Cloudflare dashboard, go to **Workers & Pages** -> **Create** -> **Pages** -> **Connect to Git**.
-2. Select `anyvcwork/trust-feed`.
-3. Configure build settings:
-   - **Production branch**: `main`
-   - **Framework preset**: `None`
-   - **Build command**: *(leave blank)*
-   - **Build output directory**: `site`
-4. Deploy. Every time `watch.yml` commits updated `site/data/*.json` files to `main`, Cloudflare Pages automatically republishes the static site.
+`wrangler.jsonc` configures Cloudflare Workers Static Assets to serve `./site` directly with zero JavaScript worker code and zero build step.
+
+1. In the Cloudflare dashboard, go to **Workers & Pages** -> **Create application** -> connect `anyvcwork/trust-feed`.
+2. Leave **Build command** blank, keep **Deploy command** as `npx wrangler deploy`, and click **Deploy**.
+3. Every time `watch.yml` commits updated `site/data/*.json` files to `main`, Cloudflare automatically republishes the static site.
 
