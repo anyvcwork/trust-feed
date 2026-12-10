@@ -15,6 +15,7 @@ def test_site_assets_exist_and_have_disclaimer_and_no_em_dashes() -> None:
 
     assert DISCLAIMER in index_html
     assert DISCLAIMER in app_js
+    assert "mailto:hanashrayn@gmail.com" in index_html
     assert "Content-Security-Policy" in headers
 
     for name, content in (
