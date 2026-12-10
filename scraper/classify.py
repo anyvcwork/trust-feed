@@ -24,10 +24,14 @@ from typing import Any, Callable
 
 import httpx
 
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
 from scraper.watch import DISCLAIMER, SupabaseClient, configure_logging
 
 DEFAULT_LLM_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-DEFAULT_LLM_MODEL = "gemini-2.5-flash"
+DEFAULT_LLM_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_PENDING_LIMIT = 20
 MAX_LLM_DIFF_CHARS = 6_000
 LLM_TIMEOUT_SECONDS = 30.0
@@ -175,6 +179,25 @@ def parse_llm_output(content: str) -> dict[str, Any]:
         return fail_open_result()
 
 
+def _safe_llm_error_detail(resp: httpx.Response) -> str:
+    """Extract a short error description from an LLM HTTP error without headers or secrets."""
+    try:
+        data = resp.json()
+        if isinstance(data, list) and data and isinstance(data[0], dict):
+            data = data[0]
+        if isinstance(data, dict):
+            err = data.get("error")
+            if isinstance(err, dict):
+                code = err.get("status") or err.get("code") or ""
+                msg = str(err.get("message") or "")[:200]
+                return f"code={code} message={msg}".strip()
+            if isinstance(err, str):
+                return err[:200]
+    except ValueError:
+        pass
+    return resp.text[:200].strip()
+
+
 def call_llm(
     client: httpx.Client,
     *,
@@ -192,7 +215,7 @@ def call_llm(
     body = {
         "model": llm_model,
         "temperature": 0,
-        "max_tokens": 500,
+        "max_tokens": 1024,
         "response_format": {"type": "json_object"},
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
@@ -204,11 +227,26 @@ def call_llm(
     for attempt in range(attempts):
         try:
             resp = client.post(llm_url, headers=headers, json=body, timeout=LLM_TIMEOUT_SECONDS)
-            if resp.status_code in (429, 500, 502, 503, 504) and attempt < attempts - 1:
-                logger.warning("LLM transient HTTP %s; retrying", resp.status_code)
-                sleep_fn(2.0 * (attempt + 1))
-                continue
-            resp.raise_for_status()
+            if resp.status_code in (429, 500, 502, 503, 504):
+                detail = _safe_llm_error_detail(resp)
+                if attempt < attempts - 1:
+                    logger.warning("LLM transient HTTP %s (%s); retrying", resp.status_code, detail)
+                    sleep_fn(2.0 * (attempt + 1))
+                    continue
+                logger.warning(
+                    "LLM unavailable after retries: HTTP %s (%s); failing open to needs_review",
+                    resp.status_code,
+                    detail,
+                )
+                return fail_open_result()
+            if resp.is_error:
+                detail = _safe_llm_error_detail(resp)
+                logger.warning(
+                    "LLM rejected request: HTTP %s (%s); failing open to needs_review",
+                    resp.status_code,
+                    detail,
+                )
+                return fail_open_result()
             data = resp.json()
             choices = data.get("choices") or []
             if not choices:

@@ -239,7 +239,7 @@ def test_classify_live_flow_rpc_slack_ssrf_guard_email_and_notified_at(
             llm_client=llm_http,
             alert_client=alert_http,
             api_key="gemini-test-key",
-            llm_model="gemini-2.5-flash",
+            llm_model="gemini-3.5-flash-lite",
             smtp_factory=FakeSMTP,
             sleep_fn=NOOP_SLEEP,
         )
@@ -253,7 +253,7 @@ def test_classify_live_flow_rpc_slack_ssrf_guard_email_and_notified_at(
         assert len(rpc_calls) == 1
         assert rpc_calls[0]["p_change_log_id"] == 101
         assert rpc_calls[0]["p_verdict"] == "verified"
-        assert rpc_calls[0]["p_llm_model"] == "gemini-2.5-flash"
+        assert rpc_calls[0]["p_llm_model"] == "gemini-3.5-flash-lite"
 
         # Non-Slack webhook was blocked by SSRF guard.
         assert slack_urls_posted == ["https://hooks.slack.com/services/T000/B000/XXX"]
@@ -337,3 +337,19 @@ def test_classify_skips_cleanly_when_api_key_unset(monkeypatch: Any) -> None:
     code, summary = run_classify(dry_run=False)
     assert code == 0
     assert summary["skipped_no_api_key"] is True
+
+
+def test_classify_script_runs_directly_by_file_path() -> None:
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).parent.parent
+    res = subprocess.run(
+        [sys.executable, str(root / "scraper" / "classify.py"), "--help"],
+        cwd=str(root),
+        capture_output=True,
+        text=True,
+    )
+    assert res.returncode == 0
+    assert "--fixture-diff" in res.stdout

@@ -94,7 +94,7 @@ jobs:
             echo "N8N_WEBHOOK_URL is configured; skipping built-in classifier."
             exit 0
           fi
-          python scraper/classify.py --no-dry-run
+          python -m scraper.classify --no-dry-run
 
       - name: Commit updated site/data JSON files
         run: |
