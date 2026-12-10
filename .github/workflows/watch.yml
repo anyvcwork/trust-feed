@@ -73,6 +73,29 @@ jobs:
           PUBLIC_DELAY_DAYS: ${{ vars.PUBLIC_DELAY_DAYS || '7' }}
         run: python scraper/watch.py --no-dry-run --output-dir site/data
 
+      - name: Classify pending changes and send alerts
+        env:
+          N8N_WEBHOOK_URL: ${{ secrets.N8N_WEBHOOK_URL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_URL: ${{ vars.LLM_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_FROM_EMAIL: ${{ vars.ALERT_FROM_EMAIL }}
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
+        run: |
+          if [ -n "$N8N_WEBHOOK_URL" ]; then
+            echo "N8N_WEBHOOK_URL is configured; skipping built-in classifier."
+            exit 0
+          fi
+          python scraper/classify.py --no-dry-run
+
       - name: Commit updated site/data JSON files
         run: |
           if [ -z "$(git status --porcelain site/data)" ]; then

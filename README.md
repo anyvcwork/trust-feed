@@ -52,6 +52,25 @@ $state | ConvertTo-Json -Depth 5 | Set-Content .local_state.json -Encoding utf8
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
+## Built-in LLM Classification and Alerts (`scraper/classify.py`)
+
+When `N8N_WEBHOOK_URL` is unset, `.github/workflows/watch.yml` runs `scraper/classify.py --no-dry-run` right after `watch.py` using Google Gemini (`gemini-2.5-flash` via the OpenAI-compatible endpoint).
+
+### GitHub Secrets and Variables for Classification
+
+- **Required Secret**: `GEMINI_API_KEY` (free key from Google AI Studio; `LLM_API_KEY` also works if you switch providers).
+- **Optional Variables**: `LLM_URL` (defaults to Gemini OpenAI-compat URL), `LLM_MODEL` (defaults to `gemini-2.5-flash`), `ALERT_FROM_EMAIL` (needed only if SMTP email alerts are enabled).
+- **Optional Secrets**: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` (for email alerts), `AIRTABLE_TOKEN`, `AIRTABLE_BASE_ID` (for Airtable review logging).
+
+### Local test against a sample diff (Windows PowerShell)
+
+```powershell
+$env:GEMINI_API_KEY = "your-google-ai-studio-key"
+"+Acme Cloud Inc. | Cloud hosting | US" | Set-Content .sample.diff -Encoding utf8
+.\.venv\Scripts\python.exe scraper\classify.py --fixture-diff .sample.diff --vendor-slug stripe --source-url https://stripe.com/legal/service-providers
+Remove-Item .sample.diff
+```
+
 ## Public Static Site (Cloudflare Pages)
 
 The `site/` folder is a plain HTML/CSS/JS frontend with zero build step and zero browser secrets. It reads only `./data/vendors.json` and `./data/changes.json` exported by GitHub Actions.
