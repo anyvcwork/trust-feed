@@ -27,7 +27,7 @@
     "vendor_slug": "slack",
     "kind": "subprocessors",
     "url": "https://slack.com/slack-subprocessors",
-    "fetch_method": "http",
+    "fetch_method": "pdf",
     "css_selector": null,
     "is_gated": false,
     "is_active": true

@@ -94,6 +94,7 @@ _VERSION_ONLY_RE = re.compile(
     r"^(?:version|ver\.?|v)\s*\d+(?:\.\d+)*(?:[-+a-z0-9.]*)?$",
     re.IGNORECASE,
 )
+_CONTROL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
 logger = logging.getLogger("trust_feed.watch")
 
@@ -350,9 +351,10 @@ def _is_boilerplate_stamp(line: str) -> bool:
 
 
 def normalize_lines(raw_text: str) -> str:
-    """Collapse whitespace per line and drop boilerplate stamp-only short lines."""
+    """Strip control chars, collapse whitespace per line, and drop stamp-only short lines."""
+    cleaned_text = _CONTROL_CHARS_RE.sub("", raw_text)
     out: list[str] = []
-    for raw_line in raw_text.splitlines():
+    for raw_line in cleaned_text.splitlines():
         line = " ".join(raw_line.split()).strip()
         if not line:
             continue
@@ -466,6 +468,42 @@ def compute_diff(old_text: str, new_text: str, max_chars: int = MAX_DIFF_CHARS) 
     return diff_text, changed_fraction, is_layout_change
 
 
+def _extract_pdf_bytes(pdf_bytes: bytes) -> str:
+    """Extract normalized text from PDF bytes using pdftotext."""
+    tmp_path: str | None = None
+    try:
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp:
+            tmp.write(pdf_bytes)
+            tmp_path = tmp.name
+
+        try:
+            result = subprocess.run(
+                ["pdftotext", "-layout", tmp_path, "-"],
+                capture_output=True,
+                text=True,
+                check=True,
+                timeout=30,
+            )
+        except FileNotFoundError as exc:
+            raise ExtractionError(
+                "pdftotext is not installed on PATH (required for PDF sources)"
+            ) from exc
+        return normalize_lines(result.stdout)
+    finally:
+        if tmp_path and os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+
+
+def _is_pdf_response(resp: httpx.Response) -> bool:
+    content_type = (resp.headers.get("content-type") or "").split(";", 1)[0].strip().lower()
+    if content_type == "application/pdf":
+        return True
+    return resp.content.lstrip()[:5] == b"%PDF-"
+
+
 def fetch_http(
     client: httpx.Client,
     url: str,
@@ -485,6 +523,24 @@ def fetch_http(
         resolver=resolver,
     )
     resp.raise_for_status()
+
+    if _is_pdf_response(resp):
+        logger.warning(
+            "URL %s returned a PDF under fetch_method=http; extracting via pdftotext (consider setting fetch_method='pdf')",
+            url,
+        )
+        return _extract_pdf_bytes(resp.content)
+
+    content_type = (resp.headers.get("content-type") or "").split(";", 1)[0].strip().lower()
+    if content_type and not (
+        content_type.startswith("text/")
+        or content_type in ("application/xhtml+xml", "application/xml", "application/json")
+        or content_type.endswith("+xml")
+    ):
+        raise ExtractionError(f"Unsupported binary content-type '{content_type}' for {url}")
+    if b"\x00" in resp.content[:8192]:
+        raise ExtractionError(f"Unexpected binary/NUL payload returned by {url}")
+
     return normalize_html(resp.text, css_selector=css_selector)
 
 
@@ -544,27 +600,7 @@ def fetch_pdf(
         resolver=resolver,
     )
     resp.raise_for_status()
-
-    tmp_path: str | None = None
-    try:
-        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp:
-            tmp.write(resp.content)
-            tmp_path = tmp.name
-
-        result = subprocess.run(
-            ["pdftotext", "-layout", tmp_path, "-"],
-            capture_output=True,
-            text=True,
-            check=True,
-            timeout=30,
-        )
-        return normalize_lines(result.stdout)
-    finally:
-        if tmp_path and os.path.exists(tmp_path):
-            try:
-                os.remove(tmp_path)
-            except OSError:
-                pass
+    return _extract_pdf_bytes(resp.content)
 
 
 class SupabaseClient:
@@ -590,6 +626,20 @@ class SupabaseClient:
             headers.update(extra)
         return headers
 
+    def _raise_for_status(self, resp: httpx.Response) -> None:
+        if resp.is_error:
+            detail = ""
+            try:
+                body = resp.json()
+                if isinstance(body, dict):
+                    code = body.get("code") or ""
+                    msg = body.get("message") or ""
+                    detail = f" code={code} message={str(msg)[:200]}"
+            except ValueError:
+                detail = f" body={resp.text[:200]}"
+            logger.error("Supabase HTTP %s on %s%s", resp.status_code, resp.request.url.path, detail)
+            resp.raise_for_status()
+
     def load_active_sources(self) -> list[dict[str, Any]]:
         url = f"{self.base_url}/rest/v1/vendor_sources"
         params = {
@@ -604,7 +654,7 @@ class SupabaseClient:
             "order": "last_checked_at.asc.nullsfirst",
         }
         resp = self.client.get(url, headers=self._headers(), params=params)
-        resp.raise_for_status()
+        self._raise_for_status(resp)
         return resp.json()
 
     def has_playwright_sources(self) -> bool:
@@ -618,7 +668,7 @@ class SupabaseClient:
             "limit": "1",
         }
         resp = self.client.get(url, headers=self._headers(), params=params)
-        resp.raise_for_status()
+        self._raise_for_status(resp)
         return len(resp.json()) > 0
 
     def get_stale_pending_changes(
@@ -635,7 +685,7 @@ class SupabaseClient:
             "limit": str(limit),
         }
         resp = self.client.get(url, headers=self._headers(), params=params)
-        resp.raise_for_status()
+        self._raise_for_status(resp)
         return resp.json()
 
     def insert_change_log(self, payload: dict[str, Any]) -> tuple[int | None, bool]:
@@ -648,7 +698,7 @@ class SupabaseClient:
         )
         if resp.status_code == 409:
             return None, True
-        resp.raise_for_status()
+        self._raise_for_status(resp)
         rows = resp.json()
         if isinstance(rows, list) and rows:
             return int(rows[0]["id"]), False
@@ -664,7 +714,7 @@ class SupabaseClient:
             params={"id": f"eq.{source_id}"},
             json=fields,
         )
-        resp.raise_for_status()
+        self._raise_for_status(resp)
 
     def load_public_vendors(self) -> list[dict[str, Any]]:
         url = f"{self.base_url}/rest/v1/vendors"

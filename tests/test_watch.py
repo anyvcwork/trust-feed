@@ -1075,3 +1075,56 @@ def test_per_source_timing_logged_and_slow_source_warns(
         assert any("timings=[" in msg and "fastvendor=0.50s(ok)" in msg and "slowvendor=12.50s(ok)" in msg for msg in infos)
     finally:
         client.close()
+
+
+def test_fetch_http_auto_detects_pdf_and_rejects_binary_and_strips_nul(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from scraper import watch as watch_mod
+
+    assert "\x00" not in watch_mod.normalize_lines("Hello\x00World\x07\nSubprocessor list")
+    assert watch_mod.normalize_lines("Hello\x00World\x07\nSubprocessor list") == "HelloWorld\nSubprocessor list"
+
+    extracted_calls: list[bytes] = []
+
+    def fake_extract_pdf(pdf_bytes: bytes) -> str:
+        extracted_calls.append(pdf_bytes)
+        return "Subprocessor List\nAWS | Hosting | US\nStripe | Payments | US\nCloudflare | CDN | Global\nSlack | Comms | US"
+
+    monkeypatch.setattr(watch_mod, "_extract_pdf_bytes", fake_extract_pdf)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/pdf-page":
+            return httpx.Response(
+                200,
+                headers={"Content-Type": "application/pdf"},
+                content=b"%PDF-1.4\n\x00\x01binary",
+            )
+        if request.url.path == "/binary-blob":
+            return httpx.Response(
+                200,
+                headers={"Content-Type": "application/octet-stream"},
+                content=b"\x89PNG\r\n\x1a\n\x00\x00",
+            )
+        return httpx.Response(404)
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    try:
+        text = watch_mod.fetch_http(
+            client,
+            "https://vendor.example.com/pdf-page",
+            user_agent="TrustFeedBot/1.0",
+            resolver=PUBLIC_IP_RESOLVER,
+        )
+        assert "Subprocessor List" in text
+        assert len(extracted_calls) == 1
+
+        with pytest.raises(ExtractionError):
+            watch_mod.fetch_http(
+                client,
+                "https://vendor.example.com/binary-blob",
+                user_agent="TrustFeedBot/1.0",
+                resolver=PUBLIC_IP_RESOLVER,
+            )
+    finally:
+        client.close()

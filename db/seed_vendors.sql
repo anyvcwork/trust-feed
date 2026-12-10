@@ -59,8 +59,8 @@ from (values
    'FOUND IN SEARCH 2026-12-01. Large multi-page PDF: extract with pdftotext and diff. Change notifications are for customers with an active subscription.'),
   ('microsoft',  'subprocessors', 'https://www.microsoft.com/trust-center/privacy/data-access', 'manual', true,
    'FOUND IN SEARCH 2026-12-01 (public explainer page only). The real list lives in the Service Trust Portal behind a Microsoft login: review manually and watch Message Center posts.'),
-  ('slack',      'subprocessors', 'https://slack.com/slack-subprocessors', 'http', false,
-   'FOUND IN SEARCH 2026-12-01. Slack also keeps dated archive pages at slack.com/policy-archives/subprocessors/YYYY-MM-DD, so you can diff old vs new without the Wayback Machine.'),
+  ('slack',      'subprocessors', 'https://slack.com/slack-subprocessors', 'pdf', false,
+   'FOUND IN SEARCH 2026-12-01. Redirects to a PDF subprocessor document: extract with pdftotext and diff.'),
 
   -- ---------------- UNVERIFIED (from memory) ----------------
   ('aws',        'subprocessors', 'https://aws.amazon.com/compliance/sub-processors/', 'http', false,
