@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trust-Change Feed | Subprocessor and Vendor Compliance Monitor</title>
+  <meta name="description" content="Public feed of verified vendor subprocessor, certification, data residency, and DPA changes. Detected automatically. Verify at the source. Not legal advice.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">Trust-Change Feed</h1>
+          <p class="brand-subtitle">Subprocessor and vendor compliance change monitor</p>
+        </div>
+      </div>
+      <nav class="header-links" aria-label="Feed resources">
+        <a href="#changes-section" class="nav-link">Changes</a>
+        <a href="#vendors-section" class="nav-link">Vendors</a>
+        <a href="./data/changes.json" class="nav-link nav-link-mono">changes.json</a>
+        <a href="./data/vendors.json" class="nav-link nav-link-mono">vendors.json</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <h2 id="hero-heading">Verified vendor trust-page changes in one place</h2>
+        <p class="hero-desc">
+          Tracks public subprocessor lists, certifications, data residency commitments, and DPA pages.
+          This public feed is delayed by <strong id="delay-days-inline">7</strong> days; instant Slack and email alerts are delivered to subscribers when changes are verified.
+        </p>
+      </div>
+
+      <div class="disclaimer-banner" role="note">
+        <strong>Notice:</strong> Detected automatically. Verify at the source. Not legal advice.
+      </div>
+
+      <div class="stats-grid" aria-label="Feed summary">
+        <div class="stat-card">
+          <span class="stat-label">Tracked vendors</span>
+          <span class="stat-value" id="stat-vendors">-</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Published changes</span>
+          <span class="stat-value" id="stat-changes">-</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Public delay window</span>
+          <span class="stat-value" id="stat-delay">-</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Last exported (UTC)</span>
+          <span class="stat-value stat-value-sm" id="stat-updated">-</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="load-error" class="error-banner" role="alert" hidden></div>
+
+    <section id="changes-section" class="section" aria-labelledby="changes-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="changes-heading">Verified Trust Changes</h2>
+          <p class="section-sub">Every entry links directly to the vendor source page.</p>
+        </div>
+        <button type="button" id="clear-filters-btn" class="btn-ghost" hidden>Clear filters</button>
+      </div>
+
+      <div class="controls-bar">
+        <label class="search-field">
+          <span class="sr-only">Search changes</span>
+          <input type="search" id="change-search" placeholder="Search vendor, entity, summary, or evidence..." autocomplete="off">
+        </label>
+
+        <label class="select-field">
+          <span class="sr-only">Filter by vendor</span>
+          <select id="change-vendor-filter">
+            <option value="">All vendors</option>
+          </select>
+        </label>
+
+        <label class="select-field">
+          <span class="sr-only">Filter by change type</span>
+          <select id="change-type-filter">
+            <option value="">All change types</option>
+            <option value="subprocessor_added">Subprocessor added</option>
+            <option value="subprocessor_removed">Subprocessor removed</option>
+            <option value="subprocessor_updated">Subprocessor updated</option>
+            <option value="data_residency">Data residency</option>
+            <option value="certification">Certification</option>
+            <option value="dpa_terms">DPA terms</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="changes-list" class="changes-list" aria-live="polite">
+        <p class="loading-state">Loading published changes...</p>
+      </div>
+    </section>
+
+    <section id="vendors-section" class="section" aria-labelledby="vendors-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="vendors-heading">Tracked Vendors</h2>
+          <p class="section-sub">Click a vendor to filter its published changes or inspect its profile.</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <label class="search-field">
+          <span class="sr-only">Search vendors</span>
+          <input type="search" id="vendor-search" placeholder="Filter vendors by name, slug, certification, or region..." autocomplete="off">
+        </label>
+      </div>
+
+      <div id="category-chips" class="chip-row" role="group" aria-label="Filter vendors by category"></div>
+
+      <div id="vendors-grid" class="vendors-grid" aria-live="polite">
+        <p class="loading-state">Loading vendors...</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="vendor-dialog" class="vendor-dialog" aria-labelledby="dialog-vendor-name">
+    <div class="dialog-header">
+      <div>
+        <h3 id="dialog-vendor-name"></h3>
+        <p id="dialog-vendor-meta" class="dialog-meta"></p>
+      </div>
+      <button type="button" id="dialog-close-btn" class="btn-ghost" aria-label="Close vendor details">Close</button>
+    </div>
+    <div id="dialog-body" class="dialog-body"></div>
+    <div class="dialog-footer">
+      <p class="dialog-disclaimer">Detected automatically. Verify at the source. Not legal advice.</p>
+      <button type="button" id="dialog-filter-btn" class="btn-primary">Filter feed by vendor</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-disclaimer">
+        Detected automatically. Verify at the source. Not legal advice.
+      </p>
+      <p class="footer-meta">
+        Static public feed served from exported JSON:
+        <a href="./data/vendors.json">vendors.json</a> |
+        <a href="./data/changes.json">changes.json</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

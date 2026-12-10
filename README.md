@@ -51,3 +51,27 @@ $state | ConvertTo-Json -Depth 5 | Set-Content .local_state.json -Encoding utf8
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v
 ```
+
+## Public Static Site (Cloudflare Pages)
+
+The `site/` folder is a plain HTML/CSS/JS frontend with zero build step and zero browser secrets. It reads only `./data/vendors.json` and `./data/changes.json` exported by GitHub Actions.
+
+### Local preview
+
+```powershell
+.\.venv\Scripts\python.exe -m http.server 8000 --directory site
+```
+
+Open `http://localhost:8000` in your browser.
+
+### Cloudflare Pages setup (free tier)
+
+1. In the Cloudflare dashboard, go to **Workers & Pages** -> **Create** -> **Pages** -> **Connect to Git**.
+2. Select `anyvcwork/trust-feed`.
+3. Configure build settings:
+   - **Production branch**: `main`
+   - **Framework preset**: `None`
+   - **Build command**: *(leave blank)*
+   - **Build output directory**: `site`
+4. Deploy. Every time `watch.yml` commits updated `site/data/*.json` files to `main`, Cloudflare Pages automatically republishes the static site.
+
