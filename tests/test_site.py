@@ -22,6 +22,15 @@ def test_site_assets_exist_and_have_disclaimer_and_no_em_dashes() -> None:
     assert "style=" not in index_html
     assert "style=" not in trust_html
 
+    # Tightened compliance claims and subprocessor disclosure checks.
+    assert "Brevo" in trust_html
+    assert "founder-labeled" in index_html.lower()
+    assert "founder-labeled" in trust_html.lower()
+    assert "44/44" in index_html and "48/48" in index_html
+    assert "within 24 hours" in index_html.lower()
+    assert "instant" not in index_html.lower()
+    assert "Live" in index_html and "Pilot" in index_html and "Planned" in index_html
+
     for name, content in (
         ("index.html", index_html),
         ("trust.html", trust_html),

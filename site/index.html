@@ -40,16 +40,28 @@
 
       <div class="pillars-grid" aria-label="Core capabilities">
         <div class="pillar-card">
+          <div class="pillar-badges">
+            <span class="badge badge-added">Live</span>
+            <span class="badge badge-info">Pilot: 48h Adds</span>
+          </div>
           <h3>Zero URL Maintenance + 48h Vendor Adds</h3>
-          <p>We find, normalize, and maintain vendor subprocessor pages, and handle layout redesigns. Request any missing SaaS vendor and we add it within 48 hours.</p>
+          <p>We find, normalize, and maintain vendor subprocessor pages (HTML and PDF), confirm changes with a second fetch to filter CDN flaps, and add requested SaaS vendors within 48 hours during pilots.</p>
         </div>
         <div class="pillar-card">
-          <h3>Cross-Vendor Entity &amp; AI Alerts</h3>
-          <p>Filter and watch across your entire stack: get alerted whenever <em>any</em> vendor adds an AI model provider (Anthropic, OpenAI, Baseten, Fireworks, Cerebras, LangChain) or expands data regions.</p>
+          <div class="pillar-badges">
+            <span class="badge badge-added">Search: Live</span>
+            <span class="badge badge-updated">Alerts: Planned</span>
+          </div>
+          <h3>Cross-Vendor Entity &amp; AI Oversight</h3>
+          <p>Search across all tracked vendors by entity today (such as Anthropic, LangChain, Typesafe AI, or MCP). Automated cross-vendor AI-provider watch rules are planned based on pilot demand.</p>
         </div>
         <div class="pillar-card">
+          <div class="pillar-badges">
+            <span class="badge badge-added">History: Live</span>
+            <span class="badge badge-info">Pilot: Exports</span>
+          </div>
           <h3>Audit-Ready History &amp; Multi-Client Pilots</h3>
-          <p>Designed for in-house privacy teams and fractional DPOs / compliance consultants: dated change history, exact diff evidence, owner routing, and exportable review logs.</p>
+          <p>12-month dated change history with exact diff evidence and source links is live today; multi-client watchlists, owner routing, and exportable review logs are delivered during 14-day pilots.</p>
         </div>
       </div>
 
@@ -57,18 +69,18 @@
         <div class="cta-copy">
           <h3 id="cta-heading">Run a 14-day pilot on your actual vendor stack (teams &amp; fractional DPOs)</h3>
           <p>
-            Send your vendor list (including vendors not in our public directory yet) and get instant Slack/email alerts, 48-hour vendor additions, cross-vendor AI watches, and a dated review log.
+            Send your vendor list (including vendors not in our public directory yet) and receive daily Slack/email alerts (within 24 hours of a change), 48-hour vendor additions, structured diff evidence, and a dated review log.
             This public feed is delayed by <strong id="delay-days-inline">7</strong> days.
           </p>
         </div>
-        <a href="mailto:hanashrayn@gmail.com?subject=Trust-Change%20Feed%20-%2014-Day%20Pilot%20Request&amp;body=Hi%2C%0A%0AI%20would%20like%20to%20run%20a%2014-day%20pilot%20on%20our%20vendor%20list.%0A%0ACompany%20%2F%20Role%20(or%20Fractional%20DPO%20%2F%20Consultant)%3A%20%0AVendors%20we%20need%20watched%20(including%20any%20not%20listed%20yet)%3A%20%0AInterested%20in%20AI-subprocessor%20alerts%20or%20exportable%20review%20log%3F%20%0APreferred%20channel%20(Email%20%2F%20Slack%20%2F%20Both)%3A%20" class="btn-primary cta-btn">
+        <a href="mailto:hanashrayn@gmail.com?subject=Trust-Change%20Feed%20-%2014-Day%20Pilot%20Request&amp;body=Hi%2C%0A%0AI%20would%20like%20to%20run%20a%2014-day%20pilot%20on%20our%20vendor%20list.%0A%0ACompany%20%2F%20Role%20(or%20Fractional%20DPO%20%2F%20Consultant)%3A%20%0AVendors%20we%20need%20watched%20(including%20any%20not%20listed%20yet)%3A%20%0AInterested%20in%20cross-vendor%20AI%20watches%20or%20exportable%20review%20log%3F%20%0APreferred%20channel%20(Email%20%2F%20Slack%20%2F%20Both)%3A%20" class="btn-primary cta-btn">
           Request 14-Day Pilot
         </a>
       </div>
 
       <div class="benchmark-strip" role="note">
-        <strong>12-month historical benchmark (15 HTML vendors, 61 archived diffs):</strong>
-        100% alert precision (44/44 auto-verified changes real), 0% missed subprocessor changes, and 5 layout-redesign fail-open reviews (0.025 reviews/vendor-month).
+        <strong>12-month founder-labeled sample (15 HTML vendors, 61 monthly archived diffs):</strong>
+        44/44 auto-verified alerts were real changes and 48/48 surfaced changes were caught (44 auto-verified + 4 routed to <code>needs_review</code>, 0/48 misclassified as noise; 0.025 manual reviews/vendor-month). Measures classifier accuracy on surfaced Wayback diffs, not every change between monthly snapshots.
         <a href="./trust.html#methodology">Read methodology &amp; our own subprocessor list</a>.
       </div>
 

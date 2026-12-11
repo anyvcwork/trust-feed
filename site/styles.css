@@ -677,6 +677,13 @@ select:focus {
   gap: 3px;
 }
 
+.pillar-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
 .vendor-tags {
   display: flex;
   gap: 6px;

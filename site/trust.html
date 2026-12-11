@@ -91,6 +91,12 @@
               <td>United States</td>
             </tr>
             <tr>
+              <td>Sendinblue SAS (Brevo)</td>
+              <td>Transactional alert email delivery (SMTP)</td>
+              <td>Subscriber email address and formatted public vendor change alerts</td>
+              <td>European Union (France)</td>
+            </tr>
+            <tr>
               <td>Slack Technologies, LLC <em>(optional)</em></td>
               <td>Alert delivery (only when enabled by subscriber)</td>
               <td>Formatted public vendor change alerts sent to subscriber's webhook</td>
@@ -100,7 +106,7 @@
         </table>
       </div>
       <p class="trust-note">
-        <strong>Reliability &amp; SLA commitment:</strong> During the free founding-pilot phase, portions of the pipeline run on standard cloud tiers with daily monitoring. Before paid commercial billing begins, database hosting and transactional email delivery (on a dedicated sending domain with SPF, DKIM, and DMARC enforced) will be moved to paid SLA-backed tiers and this table will be updated with our transactional email provider.
+        <strong>Sender identity &amp; SLA commitment:</strong> Alerts are delivered daily (within 24 hours of a confirmed change). Before broad commercial outreach and paid billing begin, alert delivery and operator contact will move to a dedicated custom domain with SPF, DKIM, and DMARC enforced, and database hosting will move to an SLA-backed paid tier.
       </p>
     </section>
 
@@ -117,9 +123,9 @@
     <section id="methodology" class="trust-section" aria-labelledby="methodology-heading">
       <h2 id="methodology-heading">Verification &amp; Fail-Open Methodology</h2>
       <ul>
-        <li><strong>Deterministic noise suppression:</strong> HTML tables are normalized row-by-row, scripts/nav/headers/footers and boilerplate copyright/timestamp lines are stripped, and bot-challenge or broken captures are rejected before diffing.</li>
+        <li><strong>Deterministic noise suppression &amp; flap confirmation:</strong> HTML tables are normalized row-by-row, scripts/nav/headers/footers and boilerplate copyright/timestamp lines are stripped, and bot-challenge or broken captures are rejected before diffing. Whenever a daily run detects a hash change, a second confirmation fetch verifies the change is stable before logging or alerting (filtering transient CDN variants and partial deploys).</li>
         <li><strong>Fail-open classification:</strong> Any diff affecting &gt;50% of page lines (probable layout redesign), any low-confidence verdict (&lt;0.80 verified or &lt;0.70 noise), any generic <code>other</code> change type, or any LLM outage fails open to <code>needs_review</code> rather than silently dropping a change or firing an unverified alert.</li>
-        <li><strong>12-month historical benchmark:</strong> Evaluated against 132 archived Wayback Machine snapshots across 15 tracked HTML vendors (61 detected diffs, hand-labeled against uncapped diffs): <strong>100.0% alert precision</strong> (44/44 auto-verified alerts were real subprocessor/region/scope changes), <strong>100.0% fail-open recall</strong> (91.7% auto-verified + 8.3% caught via <code>needs_review</code>, 0% missed as noise), and <strong>0.025 manual reviews per vendor-month</strong> (~1.9 min/review).</li>
+        <li><strong>12-month founder-labeled sample:</strong> Evaluated against 132 archived Wayback Machine snapshots across 15 tracked HTML vendors (61 surfaced diffs, founder-labeled against uncapped diffs): <strong>44/44 auto-verified alerts</strong> were real subprocessor/region/scope changes, <strong>48/48 surfaced real changes</strong> were caught (44 auto-verified + 4 routed to <code>needs_review</code>, 0/48 misclassified as noise), and manual review load was <strong>0.025 reviews per vendor-month</strong> (~1.9 min/review). This sample measures classifier accuracy on surfaced monthly archive diffs rather than total end-to-end recall across changes published between monthly snapshots. Planned validation: blind labeling of 20 random diffs by an independent reviewer, ground-truth recall checks against vendor-published dated changelogs, and 30-day live flap-rate tracking.</li>
       </ul>
     </section>
   </main>

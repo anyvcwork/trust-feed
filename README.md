@@ -96,7 +96,7 @@ Fill in `human_verdict` (`verified`, `noise`, or `unclear`) and optionally `revi
 .\.venv\Scripts\python.exe scraper\backfill.py evaluate backfill_out\review_sheet.csv --export-verified-json backfill_out\changes_seed.json
 ```
 
-This prints precision, auto-verified recall, fail-open recall (`verified + needs_review`), false-negative rate, and estimated `needs_review` minutes per vendor-month—and optionally exports human-verified historical changes in the `site/data/changes.json` schema (never including `raw_diff`).
+This prints precision, auto-verified recall, fail-open recall (`verified + needs_review`), false-negative rate, and estimated `needs_review` minutes per vendor-month, and optionally exports human-verified historical changes in the `site/data/changes.json` schema (never including `raw_diff`).
 
 ### 3. Seed human-verified changes into Supabase (`scraper/seed_changes.py`)
 

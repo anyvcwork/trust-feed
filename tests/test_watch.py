@@ -1128,3 +1128,117 @@ def test_fetch_http_auto_detects_pdf_and_rejects_binary_and_strips_nul(
             )
     finally:
         client.close()
+
+
+def test_flapping_change_rejected_by_second_fetch(tmp_path: Path) -> None:
+    v1_html = _read_fixture("subprocessors_v1.html")
+    v1_text = normalize_html(v1_html)
+    v1_hash = sha256_text(v1_text)
+    v2_html = _read_fixture("subprocessors_v2_added.html")
+    v3_html = v2_html.replace("Acme Cloud Inc.", "Transient Edge Corp.")
+
+    inserted_logs: list[dict[str, Any]] = []
+    patched_sources: list[dict[str, Any]] = []
+    webhook_called = False
+
+    def sb_handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        if request.method == "GET" and path == "/rest/v1/change_logs":
+            return httpx.Response(200, json=[])
+        if request.method == "GET" and path == "/rest/v1/vendor_sources":
+            return httpx.Response(
+                200,
+                json=[
+                    {
+                        "id": "src-revert",
+                        "vendor_id": "v-1",
+                        "kind": "subprocessors",
+                        "url": "https://revert.example.com/subprocessors",
+                        "fetch_method": "http",
+                        "is_gated": False,
+                        "is_active": True,
+                        "last_hash": v1_hash,
+                        "last_text": v1_text,
+                        "consecutive_failures": 0,
+                        "vendors": {"id": "v-1", "slug": "revert", "name": "Revert", "is_active": True},
+                    },
+                    {
+                        "id": "src-unstable",
+                        "vendor_id": "v-2",
+                        "kind": "subprocessors",
+                        "url": "https://unstable.example.com/subprocessors",
+                        "fetch_method": "http",
+                        "is_gated": False,
+                        "is_active": True,
+                        "last_hash": v1_hash,
+                        "last_text": v1_text,
+                        "consecutive_failures": 0,
+                        "vendors": {"id": "v-2", "slug": "unstable", "name": "Unstable", "is_active": True},
+                    },
+                ],
+            )
+        if request.method == "POST" and path == "/rest/v1/change_logs":
+            inserted_logs.append(json.loads(request.content.decode("utf-8")))
+            return httpx.Response(201, json=[{"id": 1}])
+        if request.method == "PATCH" and path == "/rest/v1/vendor_sources":
+            patched_sources.append(json.loads(request.content.decode("utf-8")))
+            return httpx.Response(204)
+        if request.method == "GET" and path == "/rest/v1/vendors":
+            return httpx.Response(200, json=[])
+        return httpx.Response(404)
+
+    fetch_counts = {"revert.example.com": 0, "unstable.example.com": 0}
+
+    def site_handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404)
+        host = request.url.host
+        fetch_counts[host] += 1
+        if host == "revert.example.com":
+            # Fetch 1 sees v2, confirmation fetch reverts to v1.
+            return httpx.Response(200, text=v2_html if fetch_counts[host] == 1 else v1_html)
+        if host == "unstable.example.com":
+            # Fetch 1 sees v2, confirmation fetch sees v3 (different hash).
+            return httpx.Response(200, text=v2_html if fetch_counts[host] == 1 else v3_html)
+        return httpx.Response(404)
+
+    def hook_handler(_request: httpx.Request) -> httpx.Response:
+        nonlocal webhook_called
+        webhook_called = True
+        return httpx.Response(200)
+
+    sb_http = httpx.Client(transport=httpx.MockTransport(sb_handler))
+    site_http = httpx.Client(transport=httpx.MockTransport(site_handler))
+    hook_http = httpx.Client(transport=httpx.MockTransport(hook_handler))
+    db = SupabaseClient("https://proj.supabase.co", "sb_secret_test_key", client=sb_http)
+
+    try:
+        code, summary = run_watch(
+            dry_run=False,
+            output_dir=tmp_path / "data",
+            user_agent="TrustFeedBot/1.0 (+mailto:ops@real.example)",
+            db=db,
+            http_client=site_http,
+            webhook_client=hook_http,
+            webhook_url="https://n8n.example.com/webhook/trust-change",
+            webhook_secret="secret",
+            sleep_fn=NOOP_SLEEP,
+            resolver=PUBLIC_IP_RESOLVER,
+        )
+        assert code == 0
+        assert summary["attempted"] == 2
+        assert summary["succeeded"] == 2
+        assert summary["failed"] == 0
+        assert summary["changes"] == 0
+        assert summary["flaps"] == 2
+        assert fetch_counts == {"revert.example.com": 2, "unstable.example.com": 2}
+        assert inserted_logs == []
+        assert not webhook_called
+        assert len(patched_sources) == 2
+        for patch in patched_sources:
+            assert "last_hash" not in patch
+            assert "last_text" not in patch
+    finally:
+        sb_http.close()
+        site_http.close()
+        hook_http.close()

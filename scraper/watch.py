@@ -38,6 +38,7 @@ HTTP_TIMEOUT_SECONDS = 20.0
 SLOW_SOURCE_SECONDS = 10.0
 ROBOTS_TIMEOUT_SECONDS = 10.0
 REQUEST_DELAY_SECONDS = 1.0
+CONFIRM_FETCH_DELAY_SECONDS = 5.0
 MAX_REDIRECTS = 5
 STALE_PENDING_MINUTES = 30
 STALE_PENDING_LIMIT = 20
@@ -1002,6 +1003,8 @@ def run_watch(
         "failed": 0,
         "baselines": 0,
         "unchanged": 0,
+        "flaps": 0,
+        "flap_details": [],
         "changes": 0,
         "layout_changes": 0,
         "stale_retried": 0,
@@ -1085,33 +1088,36 @@ def run_watch(
             fetch_duration_s: float | None = None
             try:
                 css_selector = source.get("css_selector") or None
-                if fetch_method == "http":
-                    normalized_text = fetch_http(
-                        fetch_client,
-                        url,
-                        user_agent=resolved_ua,
-                        css_selector=css_selector,
-                        rate_limiter=rate_limiter,
-                        resolver=resolver,
-                    )
-                elif fetch_method == "playwright":
-                    normalized_text = pw_fetch(
-                        url,
-                        user_agent=resolved_ua,
-                        css_selector=css_selector,
-                        rate_limiter=rate_limiter,
-                        resolver=resolver,
-                    )
-                elif fetch_method == "pdf":
-                    normalized_text = pdf_fetch(
-                        fetch_client,
-                        url,
-                        user_agent=resolved_ua,
-                        rate_limiter=rate_limiter,
-                        resolver=resolver,
-                    )
-                else:
+
+                def _fetch_once() -> str:
+                    if fetch_method == "http":
+                        return fetch_http(
+                            fetch_client,
+                            url,
+                            user_agent=resolved_ua,
+                            css_selector=css_selector,
+                            rate_limiter=rate_limiter,
+                            resolver=resolver,
+                        )
+                    if fetch_method == "playwright":
+                        return pw_fetch(
+                            url,
+                            user_agent=resolved_ua,
+                            css_selector=css_selector,
+                            rate_limiter=rate_limiter,
+                            resolver=resolver,
+                        )
+                    if fetch_method == "pdf":
+                        return pdf_fetch(
+                            fetch_client,
+                            url,
+                            user_agent=resolved_ua,
+                            rate_limiter=rate_limiter,
+                            resolver=resolver,
+                        )
                     raise ExtractionError(f"Unsupported fetch_method: {fetch_method}")
+
+                normalized_text = _fetch_once()
 
                 fetch_duration_s = round(max(0.0, clock_fn() - fetch_start), 3)
                 if fetch_duration_s > SLOW_SOURCE_SECONDS:
@@ -1161,6 +1167,52 @@ def run_watch(
                     if state_key in local_state:
                         local_state[state_key]["last_checked_at"] = now_iso
                 else:
+                    # Two-fetch confirmation to filter transient CDN variants and partial deploys.
+                    if CONFIRM_FETCH_DELAY_SECONDS > 0:
+                        sleep_fn(CONFIRM_FETCH_DELAY_SECONDS)
+                    confirm_text = _fetch_once()
+                    validate_extracted_content(confirm_text, kind=source.get("kind"))
+                    confirm_hash = sha256_text(confirm_text)
+
+                    if confirm_hash != new_hash:
+                        reverted = confirm_hash == last_hash
+                        summary["flaps"] += 1
+                        summary["flap_details"].append(
+                            {
+                                "url": url,
+                                "vendor_slug": vendor_slug,
+                                "reverted_to_baseline": reverted,
+                            }
+                        )
+                        logger.warning(
+                            "Flap detected for %s (%s): %s; skipping change log",
+                            vendor_slug,
+                            url,
+                            "reverted to baseline on second fetch"
+                            if reverted
+                            else "unstable hash across two consecutive fetches",
+                        )
+                        if not dry_run and db is not None and source_id:
+                            db.update_vendor_source(
+                                str(source_id),
+                                {
+                                    "last_checked_at": now_iso,
+                                    "consecutive_failures": 0,
+                                },
+                            )
+                        if state_key in local_state:
+                            local_state[state_key]["last_checked_at"] = now_iso
+                        summary["succeeded"] += 1
+                        summary["timings"].append(
+                            {
+                                "vendor_slug": vendor_slug,
+                                "url": url,
+                                "duration_s": fetch_duration_s,
+                                "status": "flap",
+                            }
+                        )
+                        continue
+
                     diff_text, changed_fraction, is_layout_change = compute_diff(
                         last_text or "",
                         normalized_text,
@@ -1320,11 +1372,12 @@ def run_watch(
             for t in summary["timings"]
         )
         logger.info(
-            "Run complete: attempted=%d succeeded=%d failed=%d changes=%d skipped=%d exit=%d%s",
+            "Run complete: attempted=%d succeeded=%d failed=%d changes=%d flaps=%d skipped=%d exit=%d%s",
             attempted,
             summary["succeeded"],
             failed,
             summary["changes"],
+            summary["flaps"],
             len(summary["skipped"]),
             exit_code,
             f" timings=[{timings_str}]" if timings_str else "",
