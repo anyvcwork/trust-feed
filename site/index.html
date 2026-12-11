@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Trust-Change Feed | Subprocessor and Vendor Compliance Monitor</title>
-  <meta name="description" content="Public feed of verified vendor subprocessor, certification, data residency, and DPA changes. Detected automatically. Verify at the source. Not legal advice.">
+  <title>Trust-Change Feed | Curated Subprocessor &amp; Vendor Compliance Monitor</title>
+  <meta name="description" content="Curated subprocessor and vendor trust-page monitoring for GDPR Article 28 oversight, cross-vendor AI subprocessor alerts, and audit-ready review logs. Detected automatically. Verify at the source. Not legal advice.">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -14,15 +14,16 @@
         <span class="brand-dot" aria-hidden="true"></span>
         <div>
           <h1 class="brand-title">Trust-Change Feed</h1>
-          <p class="brand-subtitle">Subprocessor and vendor compliance change monitor</p>
+          <p class="brand-subtitle">Curated subprocessor &amp; vendor trust-change monitoring</p>
         </div>
       </div>
       <nav class="header-links" aria-label="Feed resources">
         <a href="#changes-section" class="nav-link">Changes</a>
         <a href="#vendors-section" class="nav-link">Vendors</a>
+        <a href="./trust.html" class="nav-link">Trust &amp; Subprocessors</a>
         <a href="./data/changes.json" class="nav-link nav-link-mono">changes.json</a>
         <a href="./data/vendors.json" class="nav-link nav-link-mono">vendors.json</a>
-        <a href="mailto:hanashrayn@gmail.com?subject=Trust-Change%20Feed%20-%20Instant%20Alerts%20Trial&amp;body=Hi%2C%0A%0AI%20would%20like%20to%20try%20instant%20Slack%2Femail%20alerts%20(14-day%20free%20trial).%0A%0ACompany%2Frole%3A%20%0AVendors%20we%20want%20to%20watch%3A%20%0APreferred%20channel%20(Email%20%2F%20Slack%20%2F%20Both)%3A%20" class="btn-primary nav-cta">Request Instant Alerts</a>
+        <a href="mailto:hanashrayn@gmail.com?subject=Trust-Change%20Feed%20-%2014-Day%20Pilot%20Request&amp;body=Hi%2C%0A%0AI%20would%20like%20to%20run%20a%2014-day%20pilot%20on%20our%20vendor%20list.%0A%0ACompany%20%2F%20Role%20(or%20Fractional%20DPO%20%2F%20Consultant)%3A%20%0AVendors%20we%20need%20watched%20(including%20any%20not%20listed%20yet)%3A%20%0AInterested%20in%20AI-subprocessor%20alerts%20or%20exportable%20review%20log%3F%20%0APreferred%20channel%20(Email%20%2F%20Slack%20%2F%20Both)%3A%20" class="btn-primary nav-cta">Start 14-Day Pilot</a>
       </nav>
     </div>
   </header>
@@ -30,23 +31,45 @@
   <main class="container main-content">
     <section class="hero" aria-labelledby="hero-heading">
       <div class="hero-copy">
-        <h2 id="hero-heading">Verified vendor trust-page changes in one place</h2>
+        <h2 id="hero-heading">Subprocessor &amp; vendor trust monitoring without maintaining URLs</h2>
         <p class="hero-desc">
-          Tracks public subprocessor lists, certifications, data residency commitments, and DPA pages.
-          This public feed is delayed by <strong id="delay-days-inline">7</strong> days; instant Slack and email alerts are delivered to subscribers when changes are verified.
+          Built for <strong>GDPR Article 28</strong> subprocessor oversight and ongoing supplier monitoring (supporting ISO 27001 and SOC 2 vendor-risk reviews).
+          Instead of configuring a generic page monitor URL by URL, get a curated directory with structured entity extraction, effective dates, noise suppression, and direct source links.
         </p>
+      </div>
+
+      <div class="pillars-grid" aria-label="Core capabilities">
+        <div class="pillar-card">
+          <h3>Zero URL Maintenance + 48h Vendor Adds</h3>
+          <p>We find, normalize, and maintain vendor subprocessor pages, and handle layout redesigns. Request any missing SaaS vendor and we add it within 48 hours.</p>
+        </div>
+        <div class="pillar-card">
+          <h3>Cross-Vendor Entity &amp; AI Alerts</h3>
+          <p>Filter and watch across your entire stack: get alerted whenever <em>any</em> vendor adds an AI model provider (Anthropic, OpenAI, Baseten, Fireworks, Cerebras, LangChain) or expands data regions.</p>
+        </div>
+        <div class="pillar-card">
+          <h3>Audit-Ready History &amp; Multi-Client Pilots</h3>
+          <p>Designed for in-house privacy teams and fractional DPOs / compliance consultants: dated change history, exact diff evidence, owner routing, and exportable review logs.</p>
+        </div>
       </div>
 
       <div class="cta-banner" aria-labelledby="cta-heading">
         <div class="cta-copy">
-          <h3 id="cta-heading">Need instant Slack or email alerts without the 7-day public delay?</h3>
+          <h3 id="cta-heading">Run a 14-day pilot on your actual vendor stack (teams &amp; fractional DPOs)</h3>
           <p>
-            Start a 14-day free founding trial: send your vendor watchlist (up to 15 vendors) and get verified diff alerts with source links as soon as changes are detected.
+            Send your vendor list (including vendors not in our public directory yet) and get instant Slack/email alerts, 48-hour vendor additions, cross-vendor AI watches, and a dated review log.
+            This public feed is delayed by <strong id="delay-days-inline">7</strong> days.
           </p>
         </div>
-        <a href="mailto:hanashrayn@gmail.com?subject=Trust-Change%20Feed%20-%20Instant%20Alerts%20Trial&amp;body=Hi%2C%0A%0AI%20would%20like%20to%20try%20instant%20Slack%2Femail%20alerts%20(14-day%20free%20trial).%0A%0ACompany%2Frole%3A%20%0AVendors%20we%20want%20to%20watch%3A%20%0APreferred%20channel%20(Email%20%2F%20Slack%20%2F%20Both)%3A%20" class="btn-primary cta-btn">
-          Request 14-Day Free Trial
+        <a href="mailto:hanashrayn@gmail.com?subject=Trust-Change%20Feed%20-%2014-Day%20Pilot%20Request&amp;body=Hi%2C%0A%0AI%20would%20like%20to%20run%20a%2014-day%20pilot%20on%20our%20vendor%20list.%0A%0ACompany%20%2F%20Role%20(or%20Fractional%20DPO%20%2F%20Consultant)%3A%20%0AVendors%20we%20need%20watched%20(including%20any%20not%20listed%20yet)%3A%20%0AInterested%20in%20AI-subprocessor%20alerts%20or%20exportable%20review%20log%3F%20%0APreferred%20channel%20(Email%20%2F%20Slack%20%2F%20Both)%3A%20" class="btn-primary cta-btn">
+          Request 14-Day Pilot
         </a>
+      </div>
+
+      <div class="benchmark-strip" role="note">
+        <strong>12-month historical benchmark (15 HTML vendors, 61 archived diffs):</strong>
+        100% alert precision (44/44 auto-verified changes real), 0% missed subprocessor changes, and 5 layout-redesign fail-open reviews (0.025 reviews/vendor-month).
+        <a href="./trust.html#methodology">Read methodology &amp; our own subprocessor list</a>.
       </div>
 
       <div class="disclaimer-banner" role="note">
@@ -79,7 +102,7 @@
       <div class="section-header">
         <div>
           <h2 id="changes-heading">Verified Trust Changes</h2>
-          <p class="section-sub">Every entry links directly to the vendor source page.</p>
+          <p class="section-sub">Search across all vendors by entity (try "Anthropic", "Baseten", "MCP", or "AI"). Every entry links directly to the vendor source page.</p>
         </div>
         <button type="button" id="clear-filters-btn" class="btn-ghost" hidden>Clear filters</button>
       </div>
@@ -87,7 +110,7 @@
       <div class="controls-bar">
         <label class="search-field">
           <span class="sr-only">Search changes</span>
-          <input type="search" id="change-search" placeholder="Search vendor, entity, summary, or evidence..." autocomplete="off">
+          <input type="search" id="change-search" placeholder="Search vendor, entity (e.g. Anthropic, AI, AWS), summary, or evidence..." autocomplete="off">
         </label>
 
         <label class="select-field">
@@ -121,7 +144,7 @@
       <div class="section-header">
         <div>
           <h2 id="vendors-heading">Tracked Vendors</h2>
-          <p class="section-sub">Click a vendor to filter its published changes or inspect its profile.</p>
+          <p class="section-sub">Click a vendor to filter its published changes or inspect its profile. Missing a vendor? Pilot users can request additions within 48 hours.</p>
         </div>
       </div>
 
@@ -161,7 +184,7 @@
         Detected automatically. Verify at the source. Not legal advice.
       </p>
       <p class="footer-meta">
-        Static public feed served from exported JSON:
+        <a href="./trust.html">Trust, Privacy &amp; Subprocessors</a> |
         <a href="./data/vendors.json">vendors.json</a> |
         <a href="./data/changes.json">changes.json</a>
       </p>

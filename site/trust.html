@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trust, Privacy &amp; Subprocessors | Trust-Change Feed</title>
+  <meta name="description" content="Trust page, privacy notice, DPA terms, methodology, and subprocessor list for Trust-Change Feed.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title"><a href="./index.html" class="brand-link">Trust-Change Feed</a></h1>
+          <p class="brand-subtitle">Trust, privacy &amp; subprocessor disclosure</p>
+        </div>
+      </div>
+      <nav class="header-links" aria-label="Trust page navigation">
+        <a href="./index.html" class="nav-link">&larr; Back to Feed</a>
+        <a href="#subprocessors" class="nav-link">Subprocessors</a>
+        <a href="#privacy" class="nav-link">Privacy &amp; DPA</a>
+        <a href="#methodology" class="nav-link">Methodology</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero" aria-labelledby="trust-heading">
+      <div class="hero-copy">
+        <h2 id="trust-heading">Trust, Privacy &amp; Subprocessors</h2>
+        <p class="hero-desc">
+          If you rely on Trust-Change Feed to monitor your vendors, you should be able to vet us with the same rigor.
+          This page documents what data we process, the infrastructure providers we rely on, our verification methodology, and how to request a DPA or data deletion.
+        </p>
+      </div>
+      <div class="disclaimer-banner" role="note">
+        <strong>Last updated:</strong> December 11, 2026. Trust-Change Feed is an automated monitoring aid and does not constitute legal advice. Always verify changes directly on the vendor's source page.
+      </div>
+    </section>
+
+    <section id="scope" class="trust-section" aria-labelledby="scope-heading">
+      <h2 id="scope-heading">Compliance Scope &amp; Data Minimization</h2>
+      <ul>
+        <li><strong>GDPR Article 28 focus:</strong> Built specifically to help controllers track subprocessor additions, removals, regional changes, and notice dates required under GDPR Article 28(2) and 28(4), and to support broader third-party supplier monitoring workflows (such as ISO 27001 supplier monitoring and SOC 2 vendor risk reviews).</li>
+        <li><strong>Public vendor pages only:</strong> Our automated watcher fetches publicly reachable vendor subprocessor and trust pages. We never access your internal systems, vendor portals, or customer production data.</li>
+        <li><strong>No subscriber PII sent to LLMs:</strong> Only normalized text diffs from <em>public</em> vendor pages are sent to the classification model. Subscriber emails, watchlists, and Slack webhooks are never included in LLM prompts.</li>
+        <li><strong>Minimal subscriber data:</strong> For pilot and alert subscribers, we store only your work email address, chosen vendor watchlist, alert preferences, and (if opted in) a Slack incoming webhook URL.</li>
+      </ul>
+    </section>
+
+    <section id="subprocessors" class="trust-section" aria-labelledby="subprocessors-heading">
+      <h2 id="subprocessors-heading">Our Subprocessors</h2>
+      <p>
+        We use the following third-party infrastructure providers to operate Trust-Change Feed. We will provide at least 30 days' advance notice by email to active subscribers before adding or replacing a subprocessor that handles subscriber data.
+      </p>
+      <div class="table-wrap">
+        <table class="subprocessor-table">
+          <thead>
+            <tr>
+              <th>Subprocessor</th>
+              <th>Purpose</th>
+              <th>Data Processed</th>
+              <th>Location</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cloudflare, Inc.</td>
+              <td>Static public website hosting and CDN</td>
+              <td>Public JSON feed files and standard HTTP access logs</td>
+              <td>Global</td>
+            </tr>
+            <tr>
+              <td>Supabase, Inc.</td>
+              <td>Managed PostgreSQL database</td>
+              <td>Vendor directory, change logs, and subscriber alert settings</td>
+              <td>United States (EU available on request)</td>
+            </tr>
+            <tr>
+              <td>GitHub, Inc. (GitHub Actions)</td>
+              <td>Scheduled page watcher and alert dispatch runner</td>
+              <td>Public vendor page snapshots and alert dispatch orchestration</td>
+              <td>United States</td>
+            </tr>
+            <tr>
+              <td>Google LLC (Gemini API)</td>
+              <td>Automated diff classification</td>
+              <td>Public vendor trust-page diffs only (zero subscriber PII)</td>
+              <td>United States</td>
+            </tr>
+            <tr>
+              <td>Slack Technologies, LLC <em>(optional)</em></td>
+              <td>Alert delivery (only when enabled by subscriber)</td>
+              <td>Formatted public vendor change alerts sent to subscriber's webhook</td>
+              <td>United States / per subscriber Slack workspace</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="trust-note">
+        <strong>Reliability &amp; SLA commitment:</strong> During the free founding-pilot phase, portions of the pipeline run on standard cloud tiers with daily monitoring. Before paid commercial billing begins, database hosting and transactional email delivery (on a dedicated sending domain with SPF, DKIM, and DMARC enforced) will be moved to paid SLA-backed tiers and this table will be updated with our transactional email provider.
+      </p>
+    </section>
+
+    <section id="privacy" class="trust-section" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">Privacy Notice &amp; Data Processing Addendum (DPA)</h2>
+      <ul>
+        <li><strong>What we collect:</strong> Only the contact email, watchlist, and optional Slack webhook you provide when requesting a pilot or subscribing to alerts. The public feed uses no advertising trackers, third-party analytics cookies, or browser fingerprinting.</li>
+        <li><strong>Purpose &amp; retention:</strong> Used strictly to deliver vendor trust-change alerts and manage your subscription. We never sell or share subscriber lists.</li>
+        <li><strong>Deletion &amp; opt-out:</strong> Reply to any alert email or write to <a href="mailto:hanashrayn@gmail.com?subject=Trust-Change%20Feed%20-%20Data%20Deletion%20Request">hanashrayn@gmail.com</a> to unsubscribe or delete all subscriber records within 72 hours.</li>
+        <li><strong>DPA availability:</strong> A standard GDPR Article 28 Data Processing Addendum is available on request prior to any paid subscription; email <a href="mailto:hanashrayn@gmail.com?subject=Trust-Change%20Feed%20-%20DPA%20Request">hanashrayn@gmail.com</a>.</li>
+      </ul>
+    </section>
+
+    <section id="methodology" class="trust-section" aria-labelledby="methodology-heading">
+      <h2 id="methodology-heading">Verification &amp; Fail-Open Methodology</h2>
+      <ul>
+        <li><strong>Deterministic noise suppression:</strong> HTML tables are normalized row-by-row, scripts/nav/headers/footers and boilerplate copyright/timestamp lines are stripped, and bot-challenge or broken captures are rejected before diffing.</li>
+        <li><strong>Fail-open classification:</strong> Any diff affecting &gt;50% of page lines (probable layout redesign), any low-confidence verdict (&lt;0.80 verified or &lt;0.70 noise), any generic <code>other</code> change type, or any LLM outage fails open to <code>needs_review</code> rather than silently dropping a change or firing an unverified alert.</li>
+        <li><strong>12-month historical benchmark:</strong> Evaluated against 132 archived Wayback Machine snapshots across 15 tracked HTML vendors (61 detected diffs, hand-labeled against uncapped diffs): <strong>100.0% alert precision</strong> (44/44 auto-verified alerts were real subprocessor/region/scope changes), <strong>100.0% fail-open recall</strong> (91.7% auto-verified + 8.3% caught via <code>needs_review</code>, 0% missed as noise), and <strong>0.025 manual reviews per vendor-month</strong> (~1.9 min/review).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-disclaimer">
+        Detected automatically. Verify at the source. Not legal advice.
+      </p>
+      <p class="footer-meta">
+        <a href="./index.html">Public Feed</a> |
+        <a href="./data/vendors.json">vendors.json</a> |
+        <a href="./data/changes.json">changes.json</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

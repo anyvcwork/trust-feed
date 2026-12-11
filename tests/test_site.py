@@ -9,17 +9,22 @@ SITE_DIR = ROOT / "site"
 
 def test_site_assets_exist_and_have_disclaimer_and_no_em_dashes() -> None:
     index_html = (SITE_DIR / "index.html").read_text(encoding="utf-8")
+    trust_html = (SITE_DIR / "trust.html").read_text(encoding="utf-8")
     styles_css = (SITE_DIR / "styles.css").read_text(encoding="utf-8")
     app_js = (SITE_DIR / "app.js").read_text(encoding="utf-8")
     headers = (SITE_DIR / "_headers").read_text(encoding="utf-8")
 
     assert DISCLAIMER in index_html
+    assert DISCLAIMER in trust_html
     assert DISCLAIMER in app_js
     assert "mailto:hanashrayn@gmail.com" in index_html
     assert "Content-Security-Policy" in headers
+    assert "style=" not in index_html
+    assert "style=" not in trust_html
 
     for name, content in (
         ("index.html", index_html),
+        ("trust.html", trust_html),
         ("styles.css", styles_css),
         ("app.js", app_js),
         ("_headers", headers),

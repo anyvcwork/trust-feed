@@ -54,6 +54,15 @@ def test_prefilter_diff_noise_only_vs_real_changes_and_cap() -> None:
     assert truncated3 is True
     assert len(filtered3) == 6_000
 
+    # Raw diff that hit MAX_DIFF_CHARS (12,000) must report truncated=True even if kept lines are < 6,000.
+    padded_context = "\n".join(f" Unchanged context line {i:04d} padding text" for i in range(300))
+    raw_12k = ("+Real Corp | Cloud | US\n" + padded_context)[:12_000]
+    assert len(raw_12k) == 12_000
+    filtered4, skip_llm4, truncated4 = prefilter_diff(raw_12k)
+    assert skip_llm4 is False
+    assert len(filtered4) < 6_000
+    assert truncated4 is True
+
 
 def test_parse_llm_output_confidence_guardrails_and_fail_open() -> None:
     good = parse_llm_output(
@@ -72,6 +81,12 @@ def test_parse_llm_output_confidence_guardrails_and_fail_open() -> None:
         '{"verdict":"verified","change_type":"subprocessor_added","confidence":0.72,"summary":"Maybe added"}'
     )
     assert low_ver["verdict"] == "needs_review"
+
+    # High-confidence verified with generic change_type="other" -> downgraded to needs_review.
+    other_ver = parse_llm_output(
+        '{"verdict":"verified","change_type":"other","confidence":0.95,"summary":"Added legal footer link"}'
+    )
+    assert other_ver["verdict"] == "needs_review"
 
     # Low-confidence noise -> upgraded to needs_review.
     low_noise = parse_llm_output(

@@ -81,8 +81,8 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 14px;
-  padding-bottom: 14px;
+  padding-top: 10px;
+  padding-bottom: 10px;
   flex-wrap: wrap;
 }
 
@@ -143,20 +143,20 @@ a:hover {
 
 /* Main and Hero */
 .main-content {
-  padding-top: 28px;
-  padding-bottom: 56px;
+  padding-top: 18px;
+  padding-bottom: 48px;
 }
 
 .hero {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  margin-bottom: 34px;
+  gap: 12px;
+  margin-bottom: 22px;
 }
 
 .hero h2 {
-  margin: 0 0 6px;
-  font-size: 1.55rem;
+  margin: 0 0 4px;
+  font-size: 1.45rem;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
@@ -164,8 +164,8 @@ a:hover {
 .hero-desc {
   margin: 0;
   color: var(--text-muted);
-  max-width: 72ch;
-  font-size: 0.96rem;
+  max-width: 76ch;
+  font-size: 0.92rem;
 }
 
 .disclaimer-banner {
@@ -173,8 +173,8 @@ a:hover {
   border: 1px solid var(--warn-border);
   color: var(--warn-text);
   border-radius: var(--radius);
-  padding: 11px 14px;
-  font-size: 0.88rem;
+  padding: 8px 12px;
+  font-size: 0.85rem;
 }
 
 .error-banner {
@@ -197,15 +197,15 @@ a:hover {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 14px 16px;
+  padding: 10px 14px;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .stat-label {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-soft);
@@ -213,17 +213,17 @@ a:hover {
 }
 
 .stat-value {
-  font-size: 1.4rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
 .stat-value-sm {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-family: var(--font-mono);
   font-weight: 600;
-  padding-top: 4px;
+  padding-top: 3px;
 }
 
 /* Sections */
@@ -330,11 +330,11 @@ select:focus {
   background: var(--accent-bg);
   border: 1px solid var(--accent-border);
   border-radius: var(--radius);
-  padding: 16px 18px;
+  padding: 12px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
@@ -356,6 +356,90 @@ select:focus {
 
 .cta-btn {
   white-space: nowrap;
+}
+
+/* Value pillars & benchmark strip */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.pillar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.pillar-card h3 {
+  margin: 0 0 4px;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.pillar-card p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.benchmark-strip {
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  color: var(--info-text);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-size: 0.84rem;
+}
+
+/* Trust page cards */
+.trust-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+}
+
+.trust-section h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+.trust-section p,
+.trust-section li {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.trust-section ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+.brand-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-link:hover {
+  text-decoration: none;
+}
+
+.trust-note {
+  margin-top: 12px;
 }
 
 /* Category chips */
@@ -712,5 +796,34 @@ select:focus {
   .footer-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+  .site-header {
+    position: static;
+    box-shadow: none;
+  }
+  .controls-bar,
+  .chip-row,
+  .btn-ghost {
+    display: none;
+  }
+  .section-header {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .change-card,
+  .vendor-card,
+  .pillar-card,
+  .stat-card,
+  .trust-section,
+  .cta-banner {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none;
   }
 }

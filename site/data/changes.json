@@ -1,6 +1,833 @@
 {
-  "generated_at": "2026-12-10T04:37:33.103934+00:00",
+  "generated_at": "2026-12-11T08:22:56.428125+00:00",
   "disclaimer": "Detected automatically. Verify at the source. Not legal advice.",
   "public_delay_days": 7,
-  "changes": []
+  "changes": [
+    {
+      "id": 4,
+      "vendor_slug": "atlassian",
+      "vendor_name": "Atlassian",
+      "source_url": "https://www.atlassian.com/legal/sub-processors",
+      "detected_at": "2026-12-01T14:12:49+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 1.0,
+      "summary": "Atlassian updated its subprocessor list effective December 19, 2026: added Typesafe AI (Rovo GenAI), Meta/WhatsApp (CSM), Infosys, and Lakeside Software; removed Salesforce (Heroku), Partner Hero, and Zendesk; and added an Atlassian MCP server scope for Cloudflare.",
+      "evidence": "+Typesafe AI, Inc. | All Atlassian Cloud Products with Rovo enabled | Generative AI services provider",
+      "entities": [
+        "Typesafe AI, Inc.",
+        "Meta Platforms, Inc. (WhatsApp LLC)",
+        "Infosys Limited",
+        "Lakeside Software LLC",
+        "Salesforce, Inc. (Heroku)",
+        "Partner Hero",
+        "Zendesk",
+        "Cloudflare, Ltd."
+      ],
+      "effective_date": "2026-12-19"
+    },
+    {
+      "id": 5,
+      "vendor_slug": "google-cloud",
+      "vendor_name": "Google Cloud and Workspace",
+      "source_url": "https://cloud.google.com/terms/subprocessors",
+      "detected_at": "2026-12-01T06:27:24+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 1.0,
+      "summary": "Google Cloud added new subprocessors and entities (including Nemesys Insights, PwC, and several Google regional affiliates) while removing LXT AI Inc. and TELUS International AI Inc.",
+      "evidence": "Previous versions (Last modified November 25, 2026)",
+      "entities": [
+        "LXT AI Inc.",
+        "Nemesys Insights, LLC",
+        "PricewaterhouseCoopers Advisory Services LLC",
+        "TELUS International AI Inc.",
+        "Google Infraestrutura Brasil Ltda.",
+        "Pearl Computing Malaysia Sdn. Bhd.",
+        "Google Cloud Malaysia Sdn. Bhd",
+        "Google Singapore Pte. Ltd."
+      ],
+      "effective_date": "2026-11-25"
+    },
+    {
+      "id": 6,
+      "vendor_slug": "aws",
+      "vendor_name": "Amazon Web Services",
+      "source_url": "https://aws.amazon.com/compliance/sub-processors/",
+      "detected_at": "2026-11-18T00:40:01+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 0.95,
+      "summary": "AWS added Environmental Systems Research Institute, Inc. and HERE North America, LLC as subprocessors for Amazon Location Service.",
+      "evidence": "+Amazon Location Service | USA | Environmental Systems Research Institute, Inc. HERE North America, LLC",
+      "entities": [
+        "Environmental Systems Research Institute, Inc.",
+        "HERE North America, LLC"
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 7,
+      "vendor_slug": "gitlab",
+      "vendor_name": "GitLab",
+      "source_url": "https://about.gitlab.com/privacy/subprocessors/",
+      "detected_at": "2026-11-07T10:54:21+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 0.95,
+      "summary": "LangChain, Inc. was added as a subprocessor providing logging for AI-powered product features, processing data for GitLab.com, Dedicated, and Self-Managed.",
+      "evidence": "LangChain, Inc. | United States | Logging for AI-Powered Product Features",
+      "entities": [
+        "LangChain, Inc."
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 8,
+      "vendor_slug": "datadog",
+      "vendor_name": "Datadog",
+      "source_url": "https://www.datadoghq.com/legal/subprocessors/",
+      "detected_at": "2026-11-06T19:21:38+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 0.95,
+      "summary": "Added new AI service subprocessors and a new affiliate subprocessor (Datadog Portugal).",
+      "evidence": "Baseten Labs, Inc. | United States | AI services",
+      "entities": [
+        "Baseten Labs, Inc.",
+        "Databricks, Inc.",
+        "Fireworks.ai, Inc.",
+        "Nebius, Inc.",
+        "Together Computer, Inc.",
+        "Datadog Portugal, Unipessoal Lda."
+      ],
+      "effective_date": "2026-10-16"
+    },
+    {
+      "id": 9,
+      "vendor_slug": "stripe",
+      "vendor_name": "Stripe",
+      "source_url": "https://stripe.com/legal/service-providers",
+      "detected_at": "2026-11-03T07:22:46+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 1.0,
+      "summary": "Stripe added multiple cloud service providers, data pipeline subprocessors, consumer issuing subprocessors, and updated various subprocessor names and processing descriptions.",
+      "evidence": "+added Microsoft Corporation and Snowflake, Inc. as cloud service providers",
+      "entities": [
+        "Microsoft Corporation",
+        "Snowflake, Inc.",
+        "Amazon Web Services, Inc.",
+        "Databricks, Inc.",
+        "Google LLC",
+        "LoanPro Software, LLC",
+        "January Technologies, Inc.",
+        "Metronome Technologies, Inc.",
+        "Sold Through Link, LLC",
+        "Mitek Systems, Inc."
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 10,
+      "vendor_slug": "atlassian",
+      "vendor_name": "Atlassian",
+      "source_url": "https://www.atlassian.com/legal/sub-processors",
+      "detected_at": "2026-11-01T21:11:26+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "Atlassian updated its subprocessor entries for AWS, Clumio, and Cloudflare by adding 'Insights' to their applicable cloud products list.",
+      "evidence": "Insights Jira Align",
+      "entities": [
+        "Amazon Web Services, Inc.",
+        "Clumio, Inc.",
+        "Cloudflare, Ltd."
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 11,
+      "vendor_slug": "google-cloud",
+      "vendor_name": "Google Cloud and Workspace",
+      "source_url": "https://cloud.google.com/terms/subprocessors",
+      "detected_at": "2026-11-01T15:15:17+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 1.0,
+      "summary": "Google Cloud expanded NTT DATA Americas, Inc. processing locations from the United States to India, Malaysia, and the United States, and renamed Gemini Enterprise Agent Platform to Gemini platform across AI subprocessor entries.",
+      "evidence": "+NTT DATA Americas, Inc. | All Google Cloud Platform Services | India, Malaysia, United States of America",
+      "entities": [
+        "NTT DATA Americas, Inc."
+      ],
+      "effective_date": "2026-10-19"
+    },
+    {
+      "id": 12,
+      "vendor_slug": "zoom",
+      "vendor_name": "Zoom",
+      "source_url": "https://www.zoom.com/en/trust/subprocessors/",
+      "detected_at": "2026-10-19T04:09:06+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "Zoom updated the subprocessor entry for MaestroQA with a new d/b/a name (Rippit) and expanded Microsoft's processing activities to include Text-to-Speech, Speech Translation, and Voice Cloning.",
+      "evidence": "MaestroQA d/b/a Rippit",
+      "entities": [
+        "MaestroQA",
+        "Microsoft"
+      ],
+      "effective_date": "2026-10-02"
+    },
+    {
+      "id": 13,
+      "vendor_slug": "hubspot",
+      "vendor_name": "HubSpot",
+      "source_url": "https://legal.hubspot.com/sub-processors-page",
+      "detected_at": "2026-09-18T01:23:29+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "HubSpot added Baseten Labs, Bright Data, and Exa Labs as new AI subprocessors effective October 16, 2026, and updated Stripe's product support scope from Commerce Hub to Revenue Hub.",
+      "evidence": "Baseten Labs, Inc. ( Effective October 16, 2026 )",
+      "entities": [
+        "Baseten Labs, Inc.",
+        "Bright Data Ltd.",
+        "Exa Labs, Inc.",
+        "Stripe, Inc."
+      ],
+      "effective_date": "2026-10-16"
+    },
+    {
+      "id": 14,
+      "vendor_slug": "twilio",
+      "vendor_name": "Twilio (incl. SendGrid)",
+      "source_url": "https://www.twilio.com/en-us/legal/sub-processors",
+      "detected_at": "2026-09-15T09:16:08+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 1.0,
+      "summary": "Twilio reformatted its subprocessor list and expanded processing locations for AWS (adding EU and AU) and ElevenLabs (adding EU), extended Meta to Stytch by Twilio, and renamed Adaptive Mobile to Adaptive Mobile (ENEA).",
+      "evidence": "+AWS | All Services & Products | USA*, EU, AU",
+      "entities": [
+        "AWS",
+        "ElevenLabs",
+        "Meta",
+        "Adaptive Mobile (ENEA)"
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 15,
+      "vendor_slug": "google-cloud",
+      "vendor_name": "Google Cloud and Workspace",
+      "source_url": "https://cloud.google.com/terms/subprocessors",
+      "detected_at": "2026-09-05T03:59:44+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 1.0,
+      "summary": "UJET, Inc. processing locations updated to include Ireland, Japan, Philippines, and Portugal.",
+      "evidence": "Ireland, Japan, Philippines, Portugal, South Korea, United Kingdom, and United States of America",
+      "entities": [
+        "UJET, Inc."
+      ],
+      "effective_date": "2026-08-20"
+    },
+    {
+      "id": 16,
+      "vendor_slug": "github",
+      "vendor_name": "GitHub",
+      "source_url": "https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors",
+      "detected_at": "2026-09-01T04:48:35+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 1.0,
+      "summary": "Added DataDome Solutions, Inc. as a subprocessor for security management in the United States and France.",
+      "evidence": "DataDome Solutions, Inc. | Security management | United States, France | United States",
+      "entities": [
+        "DataDome Solutions, Inc."
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 17,
+      "vendor_slug": "aws",
+      "vendor_name": "Amazon Web Services",
+      "source_url": "https://aws.amazon.com/compliance/sub-processors/",
+      "detected_at": "2026-08-15T18:31:54+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "Added AWS FinOps Agent subprocessor, updated AWS Config, and adjusted footnote references for Amazon CloudWatch.",
+      "evidence": "+AWS FinOps Agent | Canada USA",
+      "entities": [
+        "AWS FinOps Agent",
+        "Amazon CloudWatch",
+        "AWS Config"
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 18,
+      "vendor_slug": "databricks",
+      "vendor_name": "Databricks",
+      "source_url": "https://www.databricks.com/legal/databricks-subprocessors",
+      "detected_at": "2026-08-14T18:37:36+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 1.0,
+      "summary": "Databricks added Anthropic, PBC as a subprocessor for AI-backed services in the United States.",
+      "evidence": "+Anthropic, PBC | AI-backed services | United States",
+      "entities": [
+        "Anthropic, PBC"
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 19,
+      "vendor_slug": "sentry",
+      "vendor_name": "Sentry",
+      "source_url": "https://sentry.io/legal/subprocessors/",
+      "detected_at": "2026-08-14T15:01:23+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "Updated the address for Functional Software GmbH and modified the applicability terms for Codecov regarding subprocessors.",
+      "evidence": "Functional Software GmbH Jakov-Lind-Straße 5/4OG 1020 Wien Vienna, Austria",
+      "entities": [
+        "Functional Software GmbH",
+        "Codecov"
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 20,
+      "vendor_slug": "mixpanel",
+      "vendor_name": "Mixpanel",
+      "source_url": "https://mixpanel.com/legal/subprocessor-list/",
+      "detected_at": "2026-08-11T14:26:55+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 1.0,
+      "summary": "Mixpanel added Braintrust Data, Inc. and removed Langfuse GmbH as subprocessors for AI features, effective May 24, 2026.",
+      "evidence": "+Braintrust Data, Inc. | Braintrust provides services",
+      "entities": [
+        "Braintrust Data, Inc.",
+        "Langfuse GmbH"
+      ],
+      "effective_date": "2026-05-24"
+    },
+    {
+      "id": 21,
+      "vendor_slug": "google-cloud",
+      "vendor_name": "Google Cloud and Workspace",
+      "source_url": "https://cloud.google.com/terms/subprocessors",
+      "detected_at": "2026-08-01T10:33:21+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 1.0,
+      "summary": "Google Cloud updated its subprocessor list, adding IBM, NTT DATA, and Quantiphi, modifying services for Tata Consultancy Services, updating address formatting for Google Czech Republic, and updating the last modified date.",
+      "evidence": "Previous versions (Last modified July 16, 2026)",
+      "entities": [
+        "International Business Machines Corporation",
+        "NTT DATA Americas, Inc.",
+        "Quantiphi Inc (USA)",
+        "Tata Consultancy Services Limited",
+        "Google Czech Republic, s.r.o."
+      ],
+      "effective_date": "2026-07-16"
+    },
+    {
+      "id": 22,
+      "vendor_slug": "github",
+      "vendor_name": "GitHub",
+      "source_url": "https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors",
+      "detected_at": "2026-08-01T04:49:44+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 0.95,
+      "summary": "Cerebras Systems Inc. was added as a new subprocessor for AI Inference and AI Services located in the United States.",
+      "evidence": "Cerebras Systems Inc. | AI Inference and AI Services | United States",
+      "entities": [
+        "Cerebras Systems Inc."
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 23,
+      "vendor_slug": "twilio",
+      "vendor_name": "Twilio (incl. SendGrid)",
+      "source_url": "https://www.twilio.com/en-us/legal/sub-processors",
+      "detected_at": "2026-07-21T16:06:48+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "Twilio updated its subprocessor list, adding Anthropic, Lakera, and Microsoft Azure for AI products while removing OpenAI and other services.",
+      "evidence": "+Anthropic\n+Lakera\n+Microsoft Azure",
+      "entities": [
+        "Anthropic",
+        "Amazon Bedrock",
+        "Lakera",
+        "Microsoft Azure",
+        "OpenAI"
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 24,
+      "vendor_slug": "intercom",
+      "vendor_name": "Intercom",
+      "source_url": "https://www.intercom.com/legal/subprocessors-list",
+      "detected_at": "2026-07-12T03:29:05+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "Cloudflare, Inc. scope updated to include compute and storage infrastructure for the Intercom MCP server.",
+      "evidence": "Compute and storage infrastructure for Intercom MCP server (Ireland).",
+      "entities": [
+        "Cloudflare, Inc."
+      ],
+      "effective_date": "2026-06-25"
+    },
+    {
+      "id": 25,
+      "vendor_slug": "gitlab",
+      "vendor_name": "GitLab",
+      "source_url": "https://about.gitlab.com/privacy/subprocessors/",
+      "detected_at": "2026-07-07T00:01:07+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "GitLab updated its subprocessor list by removing Elasticsearch Inc. and Unbabel Inc., modifying regions for Datamato Technologies, and adding HCS Company B.V. and Devoteam SAS for professional services.",
+      "evidence": "HCS Company B.V. | European Economic Area | Professional Services",
+      "entities": [
+        "Elasticsearch Inc.",
+        "Unbabel Inc.",
+        "Datamato Technologies Private Limited",
+        "HCS Company B.V.",
+        "Devoteam SAS"
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 26,
+      "vendor_slug": "github",
+      "vendor_name": "GitHub",
+      "source_url": "https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors",
+      "detected_at": "2026-07-01T01:57:27+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "Updated the processing locations and regions for subprocessors Fireworks AI and Microsoft (Azure), and reordered countries for Microsoft.",
+      "evidence": "-Microsoft (Azure) | Cloud Hosted Infrastructure, Data Hosting, AI Inference and AI Services | United States, Canada | United States",
+      "entities": [
+        "Fireworks AI",
+        "Microsoft (Azure)",
+        "Microsoft"
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 27,
+      "vendor_slug": "hubspot",
+      "vendor_name": "HubSpot",
+      "source_url": "https://legal.hubspot.com/sub-processors-page",
+      "detected_at": "2026-06-03T22:28:27+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 1.0,
+      "summary": "Added Hyperdoc, Inc. as a new subprocessor for meeting recordings and transcripts.",
+      "evidence": "+Hyperdoc, Inc. | Meeting recordings and transcripts",
+      "entities": [
+        "Hyperdoc, Inc."
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 28,
+      "vendor_slug": "google-cloud",
+      "vendor_name": "Google Cloud and Workspace",
+      "source_url": "https://cloud.google.com/terms/subprocessors",
+      "detected_at": "2026-06-01T00:04:33+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 1.0,
+      "summary": "Added Google Czech Republic, s.r.o. as a new subprocessor, updated corporate details for Teleperformance and TELUS, and updated the page modification date.",
+      "evidence": "+Google Czech Republic, s.r.o. | All Google Cloud Platform Services",
+      "entities": [
+        "Google Czech Republic, s.r.o.",
+        "Teleperformance Global Business Private Limited",
+        "TELUS Corporation"
+      ],
+      "effective_date": "2026-05-19"
+    },
+    {
+      "id": 29,
+      "vendor_slug": "zoom",
+      "vendor_name": "Zoom",
+      "source_url": "https://www.zoom.com/en/trust/subprocessors/",
+      "detected_at": "2026-05-17T09:47:53+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "Zoom added Authzed, Inc., removed Apple and Google Firebase, updated Oracle with new locations and processing activities, and added Europe/United States location for Sumit-AI.",
+      "evidence": "Added Authzed, Inc. as a subprocessor. Removed Apple and Google Firebase",
+      "entities": [
+        "Apple",
+        "Authzed, Inc.",
+        "Google Firebase",
+        "Oracle",
+        "Sumit-AI"
+      ],
+      "effective_date": "2026-04-29"
+    },
+    {
+      "id": 30,
+      "vendor_slug": "intercom",
+      "vendor_name": "Intercom",
+      "source_url": "https://www.intercom.com/legal/subprocessors-list",
+      "detected_at": "2026-05-16T06:27:16+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 0.95,
+      "summary": "Cartesia AI, Inc. was added as a subprocessor for AI processing (text to speech) in the EU and USA.",
+      "evidence": "+Cartesia AI, Inc. - AI processing (text to speech) (EU)",
+      "entities": [
+        "Cartesia AI, Inc."
+      ],
+      "effective_date": "2026-05-10"
+    },
+    {
+      "id": 31,
+      "vendor_slug": "datadog",
+      "vendor_name": "Datadog",
+      "source_url": "https://www.datadoghq.com/legal/subprocessors/",
+      "detected_at": "2026-05-13T14:41:26+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "Datadog updated its subprocessor list to add Hyperdoc Inc. and Reversing Labs International GmbH, remove Forethought Technologies, Inc., and update regions and service descriptions for AWS, Google, and corporate affiliates.",
+      "evidence": "+Hyperdoc Inc. | United States | Meeting transcription and recording services",
+      "entities": [
+        "Amazon Web Services, Inc.",
+        "Forethought Technologies, Inc.",
+        "Google LLC",
+        "Hyperdoc Inc.",
+        "Reversing Labs International GmbH",
+        "Datadog Arabia",
+        "Datadog Brasil LTDA",
+        "Datadog Cloud India Private Limited",
+        "Datadog International Limited",
+        "Datadog Ireland Limited"
+      ],
+      "effective_date": "2026-04-22"
+    },
+    {
+      "id": 32,
+      "vendor_slug": "gitlab",
+      "vendor_name": "GitLab",
+      "source_url": "https://about.gitlab.com/privacy/subprocessors/",
+      "detected_at": "2026-05-10T21:00:59+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 1.0,
+      "summary": "GitLab updated its subprocessor list by adding several new entities (including Decagon AI and GitSimple) and removing others (including SupportLogic and D Ops), while also modifying the regional scope for Successive Technologies.",
+      "evidence": "-SupportLogic, Inc. | United States | Automated Support Ticket Analysis",
+      "entities": [
+        "SupportLogic, Inc.",
+        "Decagon AI, Inc.",
+        "D Ops",
+        "Stratus Midco d/b/a Contegix",
+        "Ascend Integrated Technology Solutions, Inc.",
+        "Successive Technologies",
+        "CyberChange",
+        "N22 Technologies LLC",
+        "Par-Tec S.p.A",
+        "GitSimple, LLC"
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 33,
+      "vendor_slug": "atlassian",
+      "vendor_name": "Atlassian",
+      "source_url": "https://www.atlassian.com/legal/sub-processors",
+      "detected_at": "2026-05-09T01:44:13+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 1.0,
+      "summary": "Atlassian updated its subprocessor list, modifying product scope and processing details for Amazon Web Services, Clumio, and Databricks, and added Google LLC for DX cloud products.",
+      "evidence": "Effective Starting May 15, 2026",
+      "entities": [
+        "Amazon Web Services, Inc.",
+        "Clumio, Inc.",
+        "Databricks, Inc.",
+        "Google LLC"
+      ],
+      "effective_date": "2026-05-15"
+    },
+    {
+      "id": 34,
+      "vendor_slug": "google-cloud",
+      "vendor_name": "Google Cloud and Workspace",
+      "source_url": "https://cloud.google.com/terms/subprocessors",
+      "detected_at": "2026-05-01T23:34:27+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "Google Cloud updated its subprocessor list, adding new support tiers for Accenture and Cognizant, updating EPAM's services and locations, and replacing Eviden entities with Bull entities under new ownership.",
+      "evidence": "Accenture International Limited | All Google Cloud Platform Services",
+      "entities": [
+        "Accenture International Limited",
+        "Cognizant Worldwide Limited",
+        "EPAM Systems, Inc.",
+        "Eviden",
+        "Bull Advanced Computing Canada Inc."
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 35,
+      "vendor_slug": "intercom",
+      "vendor_name": "Intercom",
+      "source_url": "https://www.intercom.com/legal/subprocessors-list",
+      "detected_at": "2026-04-24T23:58:24+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 1.0,
+      "summary": "Intercom added Cartesia AI, Inc. for AI text-to-speech processing in the United States.",
+      "evidence": "+Cartesia AI, Inc. - AI processing (text to speech) (USA)",
+      "entities": [
+        "Cartesia AI, Inc."
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 36,
+      "vendor_slug": "aws",
+      "vendor_name": "Amazon Web Services",
+      "source_url": "https://aws.amazon.com/compliance/sub-processors/",
+      "detected_at": "2026-04-19T22:03:40+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "AWS updated its subprocessor list to remove Amazon Chime services for certain entities and regions, modify AMCS SG Private Limited's product scope, add Amazon CloudWatch with AI/ML features across multiple regions, and remove Bandwidth Inc.",
+      "evidence": "-Amazon Chime | USA | Bandwidth Inc. | A2P messaging",
+      "entities": [
+        "Amazon Chime",
+        "AMCS SG Private Limited",
+        "Amazon CloudWatch",
+        "Bandwidth Inc."
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 37,
+      "vendor_slug": "twilio",
+      "vendor_name": "Twilio (incl. SendGrid)",
+      "source_url": "https://www.twilio.com/en-us/legal/sub-processors",
+      "detected_at": "2026-04-19T18:14:16+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 0.95,
+      "summary": "Twilio added multiple new subprocessors including Elastic, Fivetran, Hex, Honeycomb, Postmark, Sinch, Mintlify, Plain, Snowflake, Slack, and Svix under Stytch by Twilio.",
+      "evidence": "+Elastic",
+      "entities": [
+        "Elastic",
+        "Fivetran",
+        "Hex",
+        "Honeycomb",
+        "Postmark",
+        "Sinch",
+        "Mintlify",
+        "Plain",
+        "Snowflake",
+        "Slack",
+        "Svix"
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 38,
+      "vendor_slug": "mixpanel",
+      "vendor_name": "Mixpanel",
+      "source_url": "https://mixpanel.com/legal/subprocessor-list/",
+      "detected_at": "2026-04-13T14:21:50+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "Mixpanel updated its subprocessor list, effective March 1, 2026, adding Anthropic, HubSpot, and Langfuse, while removing Zendesk and Snowflake and updating details for AWS, Google, and Atlassian.",
+      "evidence": "This Subprocessor List was published on January 30, 2026, and is effective as of March 1, 2026.",
+      "entities": [
+        "Amazon Web Services, Inc.",
+        "Anthropic, Inc.",
+        "Atlassian Pty, Ltd.",
+        "Google, Inc.",
+        "HubSpot, Inc.",
+        "Langfuse GmbH",
+        "Mixpanel International, Inc."
+      ],
+      "effective_date": "2026-03-01"
+    },
+    {
+      "id": 39,
+      "vendor_slug": "github",
+      "vendor_name": "GitHub",
+      "source_url": "https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors",
+      "detected_at": "2026-04-09T06:42:36+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 0.95,
+      "summary": "Added Tines Automation Inc. as a new subprocessor in the United States.",
+      "evidence": "Tines Automation Inc. | Security management | United States | United States",
+      "entities": [
+        "Tines Automation Inc."
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 40,
+      "vendor_slug": "datadog",
+      "vendor_name": "Datadog",
+      "source_url": "https://www.datadoghq.com/legal/subprocessors/",
+      "detected_at": "2026-03-14T20:51:21+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "AWS regions updated to include Italy, Atlassian and Slack removed, and Datadog International Limited added Sweden.",
+      "evidence": "Amazon Web Services, Inc. | United States, Italy, Japan",
+      "entities": [
+        "Amazon Web Services, Inc.",
+        "Atlassian Pty Ltd",
+        "Slack Technologies, Inc.",
+        "Datadog International Limited"
+      ],
+      "effective_date": "2026-01-16"
+    },
+    {
+      "id": 41,
+      "vendor_slug": "github",
+      "vendor_name": "GitHub",
+      "source_url": "https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors",
+      "detected_at": "2026-03-07T08:13:46+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 1.0,
+      "summary": "Updated Microsoft (Azure) processing regions to include Canada alongside the United States.",
+      "evidence": "-Microsoft (Azure) | Cloud Hosted Infrastructure, Data Hosting, AI Inference and AI Services | United States | United States\n+Microsoft (Azure) | Cloud Hosted Infrastructure, Data Hosting, AI Inference and AI Services | United States, Canada | United States",
+      "entities": [
+        "Microsoft (Azure)"
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 42,
+      "vendor_slug": "sentry",
+      "vendor_name": "Sentry",
+      "source_url": "https://sentry.io/legal/subprocessors/",
+      "detected_at": "2026-03-06T05:46:44+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 1.0,
+      "summary": "Intercom, Inc. was added as a new subprocessor for customer support and messaging services in the United States.",
+      "evidence": "+Intercom, Inc. 55 2nd St, 4th Fl San Francisco, CA 94105 United States | United States | Customer support and messaging services",
+      "entities": [
+        "Intercom, Inc."
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 43,
+      "vendor_slug": "google-cloud",
+      "vendor_name": "Google Cloud and Workspace",
+      "source_url": "https://cloud.google.com/terms/subprocessors",
+      "detected_at": "2026-03-03T15:41:24+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "Google Cloud updated its subprocessor list, modifying regions and details for several third-party vendors including EPAM Systems, Infosys, and TELUS International.",
+      "evidence": "-EPAM Systems, Inc. | All Google Cloud Platform Services | All | Technical Support | Australia, Japan, Switzerland",
+      "entities": [
+        "Canonical Group Limited",
+        "Cognizant Worldwide Limited",
+        "CData Software, Inc.",
+        "Cyderes Group LLC",
+        "Deloitte Consulting LLP",
+        "EPAM Systems, Inc.",
+        "Infosys Limited",
+        "TELUS International Services Limited"
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 44,
+      "vendor_slug": "twilio",
+      "vendor_name": "Twilio (incl. SendGrid)",
+      "source_url": "https://www.twilio.com/en-us/legal/sub-processors",
+      "detected_at": "2026-03-02T11:19:22+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "Twilio updated its subprocessor list to add Amazon Bedrock (Anthropic Claude) and Microsoft Azure, while modifying details for Google RCS.",
+      "evidence": "+Amazon Bedrock - Anthropic Claude",
+      "entities": [
+        "Amazon Bedrock",
+        "Anthropic Claude",
+        "Google RCS",
+        "Microsoft Azure"
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 45,
+      "vendor_slug": "hubspot",
+      "vendor_name": "HubSpot",
+      "source_url": "https://legal.hubspot.com/sub-processors-page",
+      "detected_at": "2026-03-01T08:02:29+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "Updated the processing locations for Amazon Web Services, Inc. as an AI Service Provider for HubSpot AI.",
+      "evidence": "European Economic Area regions",
+      "entities": [
+        "Amazon Web Services, Inc."
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 46,
+      "vendor_slug": "zoom",
+      "vendor_name": "Zoom",
+      "source_url": "https://www.zoom.com/en/trust/subprocessors/",
+      "detected_at": "2026-02-15T15:30:30+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 0.95,
+      "summary": "Zoom updated its subprocessor/affiliate list, adding Brighthire, Bonsai, Solvvy, and several international Zoom regional entities with effective dates in December 2025 and January 2026.",
+      "evidence": "+Brighthire, Inc. | Delaware, USA",
+      "entities": [
+        "Brighthire, Inc.",
+        "Bonsai Technologies Inc.",
+        "Solvvy, LLC",
+        "Zoom Software (Hangzhou) Co., Ltd.",
+        "Zoom Video Communications Korea, LLC",
+        "Zoom Arabia Communications Company",
+        "ZM Services India Private Ltd.",
+        "Zoom Software (Wuhan) Co., Ltd.",
+        "Zoom Middle East and North Africa Regional Headquarters Company"
+      ],
+      "effective_date": "2026-01-30"
+    },
+    {
+      "id": 47,
+      "vendor_slug": "aws",
+      "vendor_name": "Amazon Web Services",
+      "source_url": "https://aws.amazon.com/compliance/sub-processors/",
+      "detected_at": "2026-02-07T23:50:25+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "Removed Amazon Comprehend and Amazon Lex from AWS development entities subprocessor list.",
+      "evidence": "-AWS development entities | Amazon CodeGuru Profiler Amazon Comprehend Amazon Connect Amazon Fraud Detector Amazon GuardDuty* Amazon Lex Amazon Polly Amazon Rekognition Amazon SageMaker Data Agent AWS Entity Resolution AWS Security Hub AWS Supply Chain | USA",
+      "entities": [
+        "Amazon Comprehend",
+        "Amazon Lex"
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 48,
+      "vendor_slug": "google-cloud",
+      "vendor_name": "Google Cloud and Workspace",
+      "source_url": "https://cloud.google.com/terms/subprocessors",
+      "detected_at": "2026-02-07T21:59:18+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "Google Cloud updated its subprocessor list, restructuring entries for Atos/Eviden entities across multiple regions and removing OpenLegacy Technologies, Ltd.",
+      "evidence": "-OpenLegacy Technologies, Ltd. | Application Integration",
+      "entities": [
+        "Eviden USA, Inc.",
+        "BULL LTDA",
+        "Eviden Canada, Inc.",
+        "Eviden Germany GmbH",
+        "Eviden K.K.",
+        "Eviden Netherlands B.V.",
+        "Eviden (Singapore) Pte. Ltd.",
+        "Eviden Technology Services Limited",
+        "OpenLegacy Technologies, Ltd."
+      ],
+      "effective_date": null
+    },
+    {
+      "id": 49,
+      "vendor_slug": "github",
+      "vendor_name": "GitHub",
+      "source_url": "https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors",
+      "detected_at": "2026-02-06T10:34:48+00:00",
+      "change_type": "subprocessor_removed",
+      "confidence": 1.0,
+      "summary": "Removed CoreWeave, Inc. from the subprocessor list.",
+      "evidence": "-CoreWeave, Inc. | Cloud Hosted Infrastructure | United States | United States",
+      "entities": [
+        "CoreWeave, Inc."
+      ],
+      "effective_date": null
+    }
+  ]
 }

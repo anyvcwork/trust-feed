@@ -5,6 +5,8 @@
 # Local scraper state
 .local_state*.json
 state.json
+.backfill_cache/
+backfill_out*/
 
 # Python
 __pycache__/

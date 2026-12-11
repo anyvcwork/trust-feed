@@ -71,6 +71,45 @@ $env:GEMINI_API_KEY = "your-google-ai-studio-key"
 Remove-Item .sample.diff
 ```
 
+## Historical Backfill and Classifier Evaluation (`scraper/backfill.py`)
+
+Pull archived snapshots of tracked vendor pages from the Wayback Machine CDX API, run them through the production normalizer, diff engine, pre-filter, and LLM classifier, and measure precision, recall, and `needs_review` workload on real historical changes.
+
+### 1. Run backfill (local sources file or Supabase)
+
+```powershell
+# Using sources.example.json (or omit --sources-file with SUPABASE_URL + SUPABASE_SECRET_KEY set)
+$env:GEMINI_API_KEY = "your-google-ai-studio-key"
+.\.venv\Scripts\python.exe scraper\backfill.py run --sources-file sources.example.json --months 12 --cadence monthly --output-dir backfill_out
+```
+
+- Uses Wayback's `id_` raw-capture modifier (no Wayback toolbar injection) and caches CDX/snapshots in `.backfill_cache/` so re-runs do not re-hit `web.archive.org`.
+- Pass `--no-classify` (or omit `GEMINI_API_KEY`) to inspect raw diffs before spending LLM calls.
+- Pass `--include-playwright` to include JS-rendered sources (flagged with `js_rendered_warning=True` since archived JS pages may be incomplete).
+- Outputs `backfill_out/backfill_results.jsonl`, `backfill_out/review_sheet.csv`, and `backfill_out/backfill_summary.json`.
+
+### 2. Hand-label `review_sheet.csv` and compute accuracy + review cost
+
+Fill in `human_verdict` (`verified`, `noise`, or `unclear`) and optionally `review_minutes` in `backfill_out/review_sheet.csv`, then run:
+
+```powershell
+.\.venv\Scripts\python.exe scraper\backfill.py evaluate backfill_out\review_sheet.csv --export-verified-json backfill_out\changes_seed.json
+```
+
+This prints precision, auto-verified recall, fail-open recall (`verified + needs_review`), false-negative rate, and estimated `needs_review` minutes per vendor-month—and optionally exports human-verified historical changes in the `site/data/changes.json` schema (never including `raw_diff`).
+
+### 3. Seed human-verified changes into Supabase (`scraper/seed_changes.py`)
+
+To persist historical backfill changes in Supabase so daily `watch.yml` runs keep them in the public feed (with `notified_at` pre-set so live email/Slack alerts never re-fire):
+
+```powershell
+# Preview first (dry-run is enabled by default)
+.\.venv\Scripts\python.exe scraper\seed_changes.py backfill_out_v2\changes_seed.json
+
+# Insert idempotently into Supabase and refresh site/data/*.json
+.\.venv\Scripts\python.exe scraper\seed_changes.py backfill_out_v2\changes_seed.json --no-dry-run --export-dir site\data
+```
+
 ## Public Static Site (Cloudflare Pages)
 
 The `site/` folder is a plain HTML/CSS/JS frontend with zero build step and zero browser secrets. It reads only `./data/vendors.json` and `./data/changes.json` exported by GitHub Actions.
