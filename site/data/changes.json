@@ -1,8 +1,26 @@
 {
-  "generated_at": "2026-12-11T08:22:56.428125+00:00",
+  "generated_at": "2026-12-13T17:45:25.427252+00:00",
   "disclaimer": "Detected automatically. Verify at the source. Not legal advice.",
   "public_delay_days": 7,
   "changes": [
+    {
+      "id": 3,
+      "vendor_slug": "gitlab",
+      "vendor_name": "GitLab",
+      "source_url": "https://about.gitlab.com/privacy/subprocessors/",
+      "detected_at": "2026-12-06T14:35:54+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 1.0,
+      "summary": "GitLab updated its subprocessor list by removing LangChain, Inc. and adding INflow LLC, CHARA-WEB Co., Ltd, and Integra Technologies FZE for professional services.",
+      "evidence": "+INflow LLC | United States | Professional Services",
+      "entities": [
+        "LangChain, Inc.",
+        "INflow LLC",
+        "CHARA-WEB Co., Ltd",
+        "Integra Technologies FZE"
+      ],
+      "effective_date": null
+    },
     {
       "id": 4,
       "vendor_slug": "atlassian",
