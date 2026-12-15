@@ -1,8 +1,23 @@
 {
-  "generated_at": "2026-12-13T17:45:25.427252+00:00",
+  "generated_at": "2026-12-15T23:09:18.126226+00:00",
   "disclaimer": "Detected automatically. Verify at the source. Not legal advice.",
   "public_delay_days": 7,
   "changes": [
+    {
+      "id": 2,
+      "vendor_slug": "twilio",
+      "vendor_name": "Twilio (incl. SendGrid)",
+      "source_url": "https://www.twilio.com/en-us/legal/sub-processors",
+      "detected_at": "2026-12-07T21:55:45+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 0.95,
+      "summary": "Zendesk was added as a subprocessor providing customer support chat and messaging solutions across all Twilio products, operating in the United States, EEA, UK, Japan, and Australia.",
+      "evidence": "+Zendesk | All Twilio Products | Zedesk provides customer Support chat",
+      "entities": [
+        "Zendesk"
+      ],
+      "effective_date": null
+    },
     {
       "id": 3,
       "vendor_slug": "gitlab",
