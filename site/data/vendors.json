@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T08:22:56.428125+00:00",
+  "generated_at": "2026-12-16T14:26:24.015424+00:00",
   "disclaimer": "Detected automatically. Verify at the source. Not legal advice.",
   "vendors": [
     {
@@ -99,7 +99,7 @@
       "subprocessors": [],
       "certifications": [],
       "data_regions": [],
-      "last_change_at": "2026-10-19T04:09:06+00:00"
+      "last_change_at": "2026-12-15T23:09:22.096238+00:00"
     },
     {
       "slug": "datadog",
