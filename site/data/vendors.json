@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T09:15:58.230156+00:00",
+  "generated_at": "2026-12-20T09:25:20.372254+00:00",
   "disclaimer": "Detected automatically. Verify at the source. Not legal advice.",
   "vendors": [
     {
@@ -297,7 +297,7 @@
       "subprocessors": [],
       "certifications": [],
       "data_regions": [],
-      "last_change_at": "2026-12-18T09:38:52.391678+00:00"
+      "last_change_at": "2026-12-19T09:16:10.886757+00:00"
     },
     {
       "slug": "paypal",
