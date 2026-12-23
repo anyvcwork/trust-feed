@@ -1,8 +1,23 @@
 {
-  "generated_at": "2026-12-15T23:09:18.126226+00:00",
+  "generated_at": "2026-12-23T10:01:44.328050+00:00",
   "disclaimer": "Detected automatically. Verify at the source. Not legal advice.",
   "public_delay_days": 7,
   "changes": [
+    {
+      "id": 52,
+      "vendor_slug": "zoom",
+      "vendor_name": "Zoom",
+      "source_url": "https://www.zoom.com/en/trust/subprocessors/",
+      "detected_at": "2026-12-15T23:09:01.379387+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.9,
+      "summary": "Updated the effective date and the legal name of a Zoom corporate affiliate entity.",
+      "evidence": "Updated Zoom Communications, Inc. legal name.",
+      "entities": [
+        "Zoom Communications, Inc."
+      ],
+      "effective_date": "2026-12-14"
+    },
     {
       "id": 2,
       "vendor_slug": "twilio",
