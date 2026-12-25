@@ -1,8 +1,25 @@
 {
-  "generated_at": "2026-12-23T10:01:44.328050+00:00",
+  "generated_at": "2026-12-25T10:35:37.762411+00:00",
   "disclaimer": "Detected automatically. Verify at the source. Not legal advice.",
   "public_delay_days": 7,
   "changes": [
+    {
+      "id": 55,
+      "vendor_slug": "databricks",
+      "vendor_name": "Databricks",
+      "source_url": "https://www.databricks.com/legal/databricks-subprocessors",
+      "detected_at": "2026-12-18T09:38:37.505724+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 0.95,
+      "summary": "Databricks added new subprocessors (Anysphere, Inc., Nebius Inc., and Exa Labs Inc.) and updated existing subprocessor and resource descriptions.",
+      "evidence": "+Anysphere, Inc. | AI-backed services | United States",
+      "entities": [
+        "Anysphere, Inc.",
+        "Nebius Inc.",
+        "Exa Labs Inc."
+      ],
+      "effective_date": null
+    },
     {
       "id": 52,
       "vendor_slug": "zoom",
