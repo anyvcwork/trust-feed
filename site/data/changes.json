@@ -1,8 +1,23 @@
 {
-  "generated_at": "2026-12-25T10:35:37.762411+00:00",
+  "generated_at": "2026-12-26T10:01:19.555972+00:00",
   "disclaimer": "Detected automatically. Verify at the source. Not legal advice.",
   "public_delay_days": 7,
   "changes": [
+    {
+      "id": 57,
+      "vendor_slug": "databricks",
+      "vendor_name": "Databricks",
+      "source_url": "https://www.databricks.com/legal/databricks-subprocessors",
+      "detected_at": "2026-12-19T09:15:48.193162+00:00",
+      "change_type": "subprocessor_updated",
+      "confidence": 0.95,
+      "summary": "Updated subprocessor Anysphere, Inc. entity name to include (SpaceXSI).",
+      "evidence": "+Anysphere, Inc. (SpaceXSI) | AI-backed services | United States | Customer Selected | Anysphere Resources",
+      "entities": [
+        "Anysphere, Inc. (SpaceXSI)"
+      ],
+      "effective_date": null
+    },
     {
       "id": 55,
       "vendor_slug": "databricks",
