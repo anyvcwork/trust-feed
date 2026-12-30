@@ -1,8 +1,24 @@
 {
-  "generated_at": "2026-12-26T10:01:19.555972+00:00",
+  "generated_at": "2026-12-30T10:46:50.727040+00:00",
   "disclaimer": "Detected automatically. Verify at the source. Not legal advice.",
   "public_delay_days": 7,
   "changes": [
+    {
+      "id": 59,
+      "vendor_slug": "gitlab",
+      "vendor_name": "GitLab",
+      "source_url": "https://about.gitlab.com/privacy/subprocessors/",
+      "detected_at": "2026-12-23T10:01:21.388331+00:00",
+      "change_type": "subprocessor_added",
+      "confidence": 1.0,
+      "summary": "Added two new subprocessors, ZEAL Corporation and Shelbourne Technology Solutions Inc., for professional services.",
+      "evidence": "+ZEAL Corporation | Japan | Professional Services",
+      "entities": [
+        "ZEAL Corporation",
+        "Shelbourne Technology Solutions Inc."
+      ],
+      "effective_date": null
+    },
     {
       "id": 57,
       "vendor_slug": "databricks",
